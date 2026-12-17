@@ -2,8 +2,8 @@
 // Pages load fresh from the internet when possible, and from this cache when offline.
 const CACHE = 'hugmate-v1';
 const FILES = ['./', 'index.html', 'firebase-config.js', 'manifest.webmanifest',
-  'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js',
-  'icons/icon-192.png', 'icons/icon-512.png'];
+  'firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js',
+  'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
