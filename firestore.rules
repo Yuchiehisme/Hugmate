@@ -1,0 +1,62 @@
+rules_version = '2';
+// HUGMATE security rules: only the two people in a space can see or write it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function couple(code) { return get(/databases/$(database)/documents/couples/$(code)).data; }
+    function isMember(code) { return signedIn() && uid() in couple(code).members; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /couples/{code} {
+      // Anyone signed in may check a code that is free or still waiting for a partner.
+      // Once two people are in, only those two can read it.
+      allow get: if signedIn() && (resource == null
+                    || uid() in resource.data.members
+                    || resource.data.members.size() < 2);
+      allow list: if false;
+
+      allow create: if signedIn()
+        && code.matches('^[0-9]{6}$')
+        && request.resource.data.members == [uid()]
+        && request.resource.data.keys().hasOnly(['members', 'names', 'hint', 'moods', 'created']);
+
+      allow update: if signedIn() && (
+        // a member changes their mood or name
+        (uid() in resource.data.members
+          && request.resource.data.members == resource.data.members
+          && changed().hasOnly(['moods', 'names']))
+        ||
+        // the partner joins with the code
+        (resource.data.members.size() == 1
+          && !(uid() in resource.data.members)
+          && request.resource.data.members == resource.data.members.concat([uid()])
+          && changed().hasOnly(['members', 'names']))
+      );
+      allow delete: if false;
+
+      match /hugs/{hugId} {
+        allow read: if isMember(code);
+        allow create: if isMember(code)
+          && request.resource.data.from == uid()
+          && request.resource.data.note is string
+          && request.resource.data.note.size() <= 300;
+        // only the person who received the hug can mark it opened
+        allow update: if isMember(code)
+          && resource.data.from != uid()
+          && changed().hasOnly(['opened', 'openedAt']);
+        allow delete: if false;
+      }
+
+      match /msgs/{msgId} {
+        allow read: if isMember(code);
+        allow create: if isMember(code)
+          && request.resource.data.from == uid()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 500;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
