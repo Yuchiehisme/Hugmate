@@ -261,7 +261,7 @@ const styleOf=k=>STYLES.find(s=>s[0]===k)||STYLES[0];
 const moodName=k=>(MOODS.find(m=>m[1]===k)||['No check-in'])[0];
 const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-let toastT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),3000)};
+let toastT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),Math.max(3000,t.length*70))};
 let L={};try{L=JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){}
 const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 
@@ -301,7 +301,7 @@ function setup(){
  </div>
  <div class="card" style="display:flex;flex-direction:column;gap:10px">
   <h2 class="ch">Invite your partner</h2>
-  <p style="margin:0;font-size:13px;color:#5B6678">Send them this code. Once they enter it, you're connected.</p>
+  <p style="margin:0;font-size:13px;color:#5B6678">Tap <b>Connect</b> first, then send them this code. It only works after you tap Connect.</p>
   <div class="code pcode" aria-label="Your code">${fmtCode(L.pending)}</div>
   <button class="btn w" id="create" style="background:#B8BEDA">Connect</button>
  </div>
@@ -318,6 +318,11 @@ function waiting(){
  <p class="mute" style="font-size:15px;margin:0">Send them this code. When they join on their phone, this screen moves on by itself.</p>
  <div class="code pcode" aria-label="Your code">${fmtCode(esc(code))}</div>
  <button class="btn ghost w" id="copyCode">Copy code</button>
+ <div class="card" style="display:flex;flex-direction:column;gap:10px;text-align:left;width:100%">
+  <h2 class="ch">Got a code from your partner instead?</h2>
+  <label class="f">6-digit code<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="e.g. 482 913" autocomplete="off"></label>
+  <button class="btn ghost w" id="join">Join with this code</button>
+ </div>
  <button class="btn ghost w" id="leave" style="color:#fff">Use a different code</button>
  </div>`;
 }
@@ -448,7 +453,7 @@ function attach(cd){
  },e=>fail(e,'load messages')));
 }
 const newCode=()=>String(Math.floor(100000+Math.random()*900000));
-const keepSetup=()=>{L.name=$('fName').value.trim();L.pname=$('fP').value.trim();L.city=$('fCity').value;saveL()};
+const keepSetup=()=>{if(!$('fName'))return;L.name=$('fName').value.trim();L.pname=$('fP').value.trim();L.city=$('fCity').value;saveL()};
 async function createSpace(){
  keepSetup();const name=L.name;if(!name){toast('Add your name first');$('fName').focus();return}
  if(busy)return;busy=true;
@@ -463,7 +468,7 @@ async function joinSpace(){
  if(!name){toast('Add your name first');$('fName').focus();return}
  if(cd.length!==6){toast('The code has 6 digits');$('fCode').focus();return}
  try{const s=await db.doc('couples/'+cd).get();
-  if(!s.exists){toast('No space with that code. Check the digits.');return}
+  if(!s.exists){toast('That code isn\'t open yet. Ask your partner to tap Connect first, then try again.');return}
   const d=s.data(),m=d.members||[];
   if(!m.includes(me)){if(m.length>=2){toast('That space already has two people');return}
    await db.doc('couples/'+cd).update({members:[...m,me],['names.'+me]:name})}
