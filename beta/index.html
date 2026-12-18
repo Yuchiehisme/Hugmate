@@ -289,7 +289,7 @@ const other=()=>couple?(couple.members||[]).find(m=>m!==me):null;
 const nameOf=id=>esc((couple?.names||{})[id]||(id===me?t('You'):(couple?.hint?.partner||t('Your partner'))));
 const P=()=>nameOf(other());
 
-const fail=(e,what)=>{console.warn(what,e);const w=t(what);if(e?.code==='permission-denied')toast(t("Couldn't {w}: this phone isn't part of that space",{w}));else if(e?.code==='resource-exhausted')toast(t("Today's free limit is used up. Try again tomorrow."));else if(e?.code==='unavailable')toast(t("You're offline. Try again in a moment."));else toast(t("Couldn't {w}. Try again.",{w}))};
+const fail=(e,what)=>{console.warn(what,e);const w=t(what);if(e?.code==='permission-denied')toast(what==='create your space'||what==='join'?t("The test version isn't switched on yet. Ask whoever runs HUGMATE to publish the new Firebase rules."):t("Couldn't {w}: this phone isn't part of that space",{w}));else if(e?.code==='resource-exhausted')toast(t("Today's free limit is used up. Try again tomorrow."));else if(e?.code==='unavailable')toast(t("You're offline. Try again in a moment."));else toast(t("Couldn't {w}. Try again.",{w}))};
 
 /* ---------- screens ---------- */
 const CITIES=[['','Not set'],['Asia/Taipei','Taipei'],['Asia/Tokyo','Tokyo'],['Asia/Seoul','Seoul'],['Asia/Singapore','Singapore'],['Asia/Hong_Kong','Hong Kong'],['Europe/London','London'],['Europe/Paris','Paris'],['Europe/Berlin','Berlin'],['America/New_York','New York'],['America/Los_Angeles','Los Angeles'],['America/Toronto','Toronto'],['Australia/Sydney','Sydney'],['Australia/Melbourne','Melbourne']];

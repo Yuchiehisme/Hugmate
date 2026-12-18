@@ -179,6 +179,7 @@ window.HUGMATE_ZH = {
   "Waiting for {p} to answer. You'll both see the answers then.": "等 {p} 回答，兩個人都回答後就能看到彼此的答案。",
   "{p} answered today's question": "{p} 回答了今日一問",
   "save your answer": "儲存答案",
+  "The test version isn't switched on yet. Ask whoever runs HUGMATE to publish the new Firebase rules.": "測試版還沒開通：需要先在 Firebase 發布新的規則。",
   "What's one small thing that made you smile today?": "今天有什麼小事讓你笑了？",
   "What's your favorite memory of us?": "你最喜歡我們的哪一段回憶？",
   "If we could teleport anywhere tonight, where would we go?": "如果今晚可以瞬間移動，你想帶我們去哪裡？",
