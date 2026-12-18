@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HUGMATE Beta</title>
+<title>HUGMATE</title>
 <meta name="description" content="Send a hug to your special person.">
 <meta name="theme-color" content="#5B76A0">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="HUGMATE β">
+<meta name="apple-mobile-web-app-title" content="HUGMATE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 
@@ -325,7 +325,7 @@ function setup(){
  if(!L.pending){L.pending=newCode();saveL()}
  return `<div class="scr" style="padding-top:40px">
  <div style="display:flex;justify-content:flex-end;margin:-24px 0 4px">${langBtn()}</div>
- <div class="hero" style="padding:0 0 6px"><div class="brand" style="font-size:26px;color:#5B76A0">HUGMATE <span class="beta">BETA</span></div><p style="margin:0;font-size:15px;color:#5B6678">${t('A special hug from the special person...')}</p></div>
+ <div class="hero" style="padding:0 0 6px"><div class="brand" style="font-size:26px;color:#5B76A0">HUGMATE</div><p style="margin:0;font-size:15px;color:#5B6678">${t('A special hug from the special person...')}</p></div>
  ${installTip()}
  <div class="card" style="display:flex;flex-direction:column;gap:12px">
   <h2 class="ch">${t("About you two")}</h2>
@@ -375,7 +375,7 @@ function home(){
  const pend=hugs.filter(h=>h.from!==me&&!h.opened);
  const moods=couple.moods||{},pm=moods[other()]?.mood,mm=moods[me]?.mood;
  const low=LOW.includes(pm);
- return `<div class="top"><div class="brand">HUG<b>MATE</b> <span class="beta">BETA</span></div><span class="row" style="gap:6px">${langBtn()}<span class="pill" title="${t('Your space code')}">#${esc(code)}</span></span></div>
+ return `<div class="top"><div class="brand">HUG<b>MATE</b></div><span class="row" style="gap:6px">${langBtn()}<span class="pill" title="${t('Your space code')}">#${esc(code)}</span></span></div>
  <div class="scr">
   ${stale?`<div class="banner">${t("Can't reach the server right now. What you see may be out of date.")}</div>`:''}
  ${pend.length?`<button class="inbox" id="openPending"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="fill:#fff;flex:none">${HEART}</svg><span style="flex:1"><b>${pend.length>1?t('{p} sent you {n} hugs',{p:P(),n:pend.length}):t('{p} sent you a hug',{p:P()})}</b><br>${t('Tap to open')}</span><span style="font-size:22px">›</span></button>`:''}
