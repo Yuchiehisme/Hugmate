@@ -207,6 +207,8 @@ window.HUGMATE_ZH = {
   "Your login code": "你的登入碼",
   "log in": "登入",
   "make your login code": "建立登入碼",
+  "Switch to dark mode": "切換到深夜模式",
+  "Switch to normal mode": "切換到一般模式",
   "The test version isn't switched on yet. Ask whoever runs HUGMATE to publish the new Firebase rules.": "測試版還沒開通：需要先在 Firebase 發布新的規則。",
   "What's one small thing that made you smile today?": "今天有什麼小事讓你笑了？",
   "What's your favorite memory of us?": "你最喜歡我們的哪一段回憶？",
