@@ -298,6 +298,13 @@ const fmtCode=c=>String(c).replace(/^(\d{3})(\d{3})$/,'$1 $2');
 const pCity=()=>CITIES.find(x=>x[0]===couple?.hint?.city&&x[0]);
 const MYTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
 const joinerOf=()=>(couple?.members||[])[1];
+/* fixed pairing: a personal login code turns this phone's anonymous account into one you can open anywhere */
+const LC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newLogin=()=>{const r=crypto.getRandomValues(new Uint32Array(12));return [...r].map(x=>LC[x%LC.length]).join('')};
+const cleanLogin=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtLogin=v=>cleanLogin(v).replace(/(.{4})(?=.)/g,'$1-');
+const loginMail=v=>'hm'+cleanLogin(v).slice(0,5).toLowerCase()+'@login.hugmate.app';
+let loginErr='';
 const tzOf=id=>(couple?.tz||{})[id]||(id&&id===joinerOf()&&couple?.hint?.city)||(id===me?MYTZ:'')||'';
 const cityName=tz=>{const c=CITIES.find(x=>x[0]===tz&&x[0]);return c?t(c[1]):String(tz).split('/').pop().replace(/_/g,' ')};
 const dayKey=(tz,d=new Date())=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:tz||undefined,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return new Intl.DateTimeFormat('en-CA').format(d)}};
@@ -336,7 +343,16 @@ function setup(){
   <h2 class="ch">${t("Got a code from your partner?")}</h2>
   <label class="f">${t('6-digit code')}<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="${t('e.g. 482 913')}" autocomplete="off"></label>
   <button class="btn ghost w" id="join">${t('Join with this code')}</button>
- </div></div>`;
+ </div>
+ ${loginIn()}</div>`;
+}
+function loginIn(){
+ return `<div class="card" style="display:flex;flex-direction:column;gap:10px">
+  <h2 class="ch">${t('Already paired?')}</h2>
+  <p style="margin:0;font-size:13px;color:#5B6678">${t('Type your login code to get back to your partner, with all your hugs and messages.')}</p>
+  <label class="f">${t('Login code')}<input type="text" id="fLogin" maxlength="16" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <button class="btn ghost w" id="loginBtn">${t('Log in with my code')}</button>
+ </div>`;
 }
 function waiting(){
  return `<div class="center" style="text-align:center">
@@ -351,6 +367,7 @@ function waiting(){
   <label class="f">${t('6-digit code')}<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="${t('e.g. 482 913')}" autocomplete="off"></label>
   <button class="btn ghost w" id="join">${t('Join with this code')}</button>
  </div>
+ <div style="width:100%;text-align:left">${loginIn()}</div>
  <button class="btn ghost w" id="leave" style="color:#fff">${t('Use a different code')}</button>
  </div>`;
 }
@@ -386,8 +403,18 @@ function home(){
  <div class="card"><h3>${t('How are you feeling?')}</h3>
   <div class="chips">${MOODS.map(m=>`<button class="chip" data-mood="${m[1]}" aria-pressed="${mm===m[1]}">${t(m[0])}</button>`).join('')}</div>
   <div class="mute" style="margin-top:8px">${t('{p} sees this right away.',{p:P()})}</div></div>
+ ${loginCard()}
  <button class="btn ghost w" id="leave" style="color:var(--mute);background:transparent">${t('Leave this space on this phone')}</button>
  </div>`;
+}
+function loginCard(){
+ const u=firebase.auth().currentUser,linked=u&&!u.isAnonymous;
+ if(linked)return `<div class="card"><h3>${t('Your login code')}</h3>
+  <p class="mute" style="margin:0 0 8px;font-size:13px">${t('You and {p} stay paired. On a new phone, or in the home-screen app, tap <b>Log in with my code</b> and type this. Keep it to yourself.',{p:P()})}</p>
+  ${L.login?`<div class="code" style="font-size:22px;letter-spacing:2px">${esc(fmtLogin(L.login))}</div><button class="btn ghost w" id="copyLogin" style="margin-top:8px">${t('Copy login code')}</button>`:`<p style="margin:0;font-size:14px">${t('This phone is logged in with your code.')}</p>`}</div>`;
+ return `<div class="card"><h3>${t('Stay paired for good')}</h3>
+  <p class="mute" style="margin:0 0 8px;font-size:13px">${loginErr||t('Make a login code so you can open HUGMATE on any phone and land right back with {p}.',{p:P()})}</p>
+  <button class="btn w" id="makeLogin">${t('Make my login code')}</button></div>`;
 }
 function clocks(){
  const a=tzOf(me),b=tzOf(other());
@@ -460,7 +487,8 @@ function render(){
 function bind(){
  const on=(id,f)=>{const e=$(id);e&&e.addEventListener('click',f)};
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
- on('create',createSpace);on('join',joinSpace);
+ on('create',createSpace);on('join',joinSpace);on('loginBtn',logIn);on('makeLogin',()=>makeLogin(true));
+ on('copyLogin',async()=>{try{await navigator.clipboard.writeText(fmtLogin(L.login));toast(t('Login code copied'))}catch(e){toast(fmtLogin(L.login))}});
  on('copyCode',async()=>{try{await navigator.clipboard.writeText(code);toast(t('Code copied'))}catch(e){toast(t('Your code is {c}',{c:code}))}});
  on('leave',leave);on('lang',()=>setLang(LANG==='zh'?'en':'zh'));app.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{clockEdit=b.dataset.clock;render()});on('clockCancel',()=>{clockEdit=null;render()});on('clockSave',saveCity);on('meetEdit',()=>{meetEdit=true;render()});on('meetSave',saveMeet);on('meetClear',()=>saveMeet(''));on('qaSend',sendAnswer);on('tipX',()=>{L.tipDone=1;saveL();render()});
  on('toHug',()=>{tab='hug';render()});on('toHug2',()=>{tab='hug';render()});
@@ -497,6 +525,7 @@ function attach(cd){
   if(!s.exists){if(!s.metadata.fromCache){couple=null;L.code='';saveL();code=''}render();return}
   const was=(couple?.members||[]).length;couple=s.data();
   if((couple.members||[]).includes(me)&&!(couple.tz||{})[me]&&!s.metadata.hasPendingWrites){const z=(me===joinerOf()&&couple.hint?.city)||MYTZ;if(z)db.doc(COL+'/'+cd).update({['tz.'+me]:z}).catch(()=>{})}
+  if((couple.members||[]).length===2&&(couple.members||[]).includes(me)){const u=firebase.auth().currentUser;if(u?.isAnonymous&&!loginErr)makeLogin(false);else if(u&&!u.isAnonymous&&u.displayName!==cd)u.updateProfile({displayName:cd}).catch(()=>{})}
   if(was===1&&(couple.members||[]).length===2){toast(t("{p} joined. You're connected!",{p:P()}));vib([80,60,160]);burst(60)}
   if(!overOpen())render();
  },e=>{clearTimeout(stT);if(e?.code==='permission-denied'){leave();toast(t("This phone isn't in that space any more"))}else fail(e,'load your space')}));
@@ -544,6 +573,27 @@ async function joinSpace(){
    await db.doc(COL+'/'+cd).update({members:[...m,me],['names.'+me]:name})}
   attach(cd);burst(60);
  }catch(e){if(e?.code==='permission-denied')toast(t('That space already has two people'));else fail(e,'join')}
+}
+async function makeLogin(loud){
+ const u=firebase.auth().currentUser;if(!u||!u.isAnonymous||makeLogin.busy)return;makeLogin.busy=1;
+ try{for(let i=0;i<4;i++){const k=newLogin();
+   try{await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(loginMail(k),k));L.login=k;saveL();loginErr='';break}
+   catch(e){if((e?.code==='auth/email-already-in-use'||e?.code==='auth/credential-already-in-use')&&i<3)continue;throw e}}
+  if(code)await u.updateProfile({displayName:code}).catch(()=>{});
+  if(loud)toast(t('Saved. Your login code is ready.'));
+ }catch(e){console.warn('login',e);loginErr=e?.code==='auth/operation-not-allowed'?t('Login codes aren\'t switched on yet. Ask whoever runs HUGMATE to turn on Email/Password sign-in in Firebase.'):e?.code==='auth/network-request-failed'?t("You're offline. Try again in a moment."):t("Couldn't {w}. Try again.",{w:t('make your login code')});if(loud)toast(loginErr)}
+ finally{makeLogin.busy=0;render()}
+}
+async function logIn(){
+ const k=cleanLogin($('fLogin')?.value);if(k.length!==12){toast(t('The login code has 12 letters and numbers'));$('fLogin')?.focus();return}
+ if(busy)return;busy=true;
+ try{const r=await firebase.auth().signInWithEmailAndPassword(loginMail(k),k);
+  unsubs.forEach(u=>u());unsubs=[];couple=null;hugs=[];msgs=[];hugsFirst=true;qaFirst=true;qa={};
+  me=r.user.uid;L.login=k;L.pending='';saveL();
+  const cd=r.user.displayName||'';
+  if(/^[0-9]{6}$/.test(cd)){attach(cd);toast(t('Welcome back!'))}else{code='';L.code='';saveL();render();toast(t("Logged in, but you're not in a space yet. Connect or join one."))}
+ }catch(e){console.warn(e);toast(['auth/wrong-password','auth/user-not-found','auth/invalid-credential','auth/invalid-login-credentials','auth/invalid-email'].includes(e?.code)?t("That login code doesn't match. Check it and try again."):e?.code==='auth/too-many-requests'?t('Too many tries. Wait a few minutes.'):e?.code==='auth/operation-not-allowed'?t('Login codes aren\'t switched on yet. Ask whoever runs HUGMATE to turn on Email/Password sign-in in Firebase.'):t("Couldn't {w}. Try again.",{w:t('log in')}))}
+ finally{busy=false}
 }
 function leave(){unsubs.forEach(u=>u());unsubs=[];couple=null;code='';L.code='';saveL();hugs=[];msgs=[];tab='home';render()}
 async function saveCity(){
