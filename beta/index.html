@@ -180,7 +180,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ch{margin:0;font-size:15px;font-weight:700}
 .beta{font-size:10px;letter-spacing:1px;padding:2px 6px;border-radius:6px;background:var(--soft);color:var(--blue);vertical-align:middle}
 .clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.clocks>div{background:var(--bg);border-radius:14px;padding:10px 12px;text-align:center}
+.clocks>button{background:var(--bg);border-radius:14px;padding:10px 12px;text-align:center;width:100%}
+.clockedit{background:var(--bg);border-radius:14px;padding:12px;margin-top:8px}
 .clocks b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
 .clocks span{font-size:12px;color:var(--mute)}
 .meet{display:flex;align-items:center;gap:12px}
@@ -296,13 +297,14 @@ const CITIES=[['','Not set'],['Asia/Taipei','Taipei'],['Asia/Tokyo','Tokyo'],['A
 const fmtCode=c=>String(c).replace(/^(\d{3})(\d{3})$/,'$1 $2');
 const pCity=()=>CITIES.find(x=>x[0]===couple?.hint?.city&&x[0]);
 const MYTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
-const tzOf=id=>(couple?.tz||{})[id]||(id===me?MYTZ:(couple?.members?.[0]===me?couple?.hint?.city:''))||'';
+const joinerOf=()=>(couple?.members||[])[1];
+const tzOf=id=>(couple?.tz||{})[id]||(id&&id===joinerOf()&&couple?.hint?.city)||(id===me?MYTZ:'')||'';
 const cityName=tz=>{const c=CITIES.find(x=>x[0]===tz&&x[0]);return c?t(c[1]):String(tz).split('/').pop().replace(/_/g,' ')};
 const dayKey=(tz,d=new Date())=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:tz||undefined,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return new Intl.DateTimeFormat('en-CA').format(d)}};
 const QUESTIONS=["What's one small thing that made you smile today?","What's your favorite memory of us?","If we could teleport anywhere tonight, where would we go?","What song reminds you of me?","What do you want to do together next time we meet?","What was the best thing you ate this week?","What's one thing you're proud of lately?","When did you miss me the most today?","What's a habit of mine you secretly love?","Describe your perfect lazy day together.","Is anything worrying you right now?","What's the first thing you noticed about me?","Which movie should we watch together next?","What's a dream you haven't told many people?","What makes you feel most loved?","What's the weather like where you are, and how does it make you feel?","If you could send me one thing right now, what would it be?","What's a place in your city you want to show me?","What's something new you learned this week?","What do you like most about our long-distance days?","What would you cook for me?","What's one word that describes us?","How can I support you this week?","What was the best part of your day?","Where do you see us in five years?","What small gift would make your day?","What's your favorite photo of us, and why?","What do you want to hear from me today?","What's something funny that happened recently?","What are you grateful for today?"];
 const qDay=()=>dayKey(tzOf((couple?.members||[])[0]));
 const qText=k=>{const n=Math.round((Date.parse(k+'T00:00:00Z')-Date.parse('2026-01-01T00:00:00Z'))/864e5);return QUESTIONS[((n%QUESTIONS.length)+QUESTIONS.length)%QUESTIONS.length]};
-let qa={},meetEdit=false,clockIv=0;
+let qa={},meetEdit=false,clockIv=0,clockEdit=null;
 const pTime=tz=>{const d=new Date();const t=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(d);const h=+new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',hour12:false}).format(d);return{t,sleep:h<7||h>=23}};
 const inp='class="pin"';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -389,8 +391,11 @@ function home(){
 }
 function clocks(){
  const a=tzOf(me),b=tzOf(other());
- const cell=(id,tz)=>{if(!tz)return `<div><b>--:--</b><span>${nameOf(id)}</span></div>`;const tm=pTime(tz);return `<div><b>${tm.t}</b><span>${nameOf(id)} · ${esc(cityName(tz))}${id!==me&&tm.sleep?' · '+t('Probably asleep'):''}</span></div>`};
- return `<div class="clocks" id="clocks">${cell(me,a)}${cell(other(),b)}</div>`;
+ const cell=(id,tz)=>{const tm=tz?pTime(tz):null;return `<button data-clock="${esc(id)}" aria-label="${t('Change city')}"><b>${tm?tm.t:'--:--'}</b><span>${nameOf(id)}${tz?' · '+esc(cityName(tz)):''}${tm&&id!==me&&tm.sleep?' · '+t('Probably asleep'):''}</span></button>`};
+ const ed=clockEdit&&(couple.members||[]).includes(clockEdit)?clockEdit:null,cur=ed?tzOf(ed):'';
+ const opts=[...CITIES.filter(c=>c[0])];if(cur&&!opts.some(c=>c[0]===cur))opts.unshift([cur,cityName(cur)]);
+ const editor=ed?`<div class="clockedit"><label class="f">${ed===me?t('Where do you live?'):t('Where does {p} live?',{p:nameOf(ed)})}<select id="clockSel">${ed===me&&MYTZ?`<option value="${esc(MYTZ)}">${t("This phone's time zone")} (${esc(cityName(MYTZ))})</option>`:''}${opts.map(c=>`<option value="${esc(c[0])}" ${c[0]===cur?'selected':''}>${esc(t(c[1]))}</option>`).join('')}</select></label><div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="clockSave" style="flex:1;height:40px">${t('Save')}</button><button class="btn ghost" id="clockCancel" style="height:40px">${t('Cancel')}</button></div></div>`:`<div class="mute" style="text-align:center;margin-top:6px;font-size:12px">${t('Tap a clock to change the city')}</div>`;
+ return `<div id="clocks"><div class="clocks">${cell(me,a)}${cell(other(),b)}</div>${editor}</div>`;
 }
 function meetCard(){
  const m=couple.meet||'';
@@ -457,7 +462,7 @@ function bind(){
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
  on('create',createSpace);on('join',joinSpace);
  on('copyCode',async()=>{try{await navigator.clipboard.writeText(code);toast(t('Code copied'))}catch(e){toast(t('Your code is {c}',{c:code}))}});
- on('leave',leave);on('lang',()=>setLang(LANG==='zh'?'en':'zh'));on('meetEdit',()=>{meetEdit=true;render()});on('meetSave',saveMeet);on('meetClear',()=>saveMeet(''));on('qaSend',sendAnswer);on('tipX',()=>{L.tipDone=1;saveL();render()});
+ on('leave',leave);on('lang',()=>setLang(LANG==='zh'?'en':'zh'));app.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{clockEdit=b.dataset.clock;render()});on('clockCancel',()=>{clockEdit=null;render()});on('clockSave',saveCity);on('meetEdit',()=>{meetEdit=true;render()});on('meetSave',saveMeet);on('meetClear',()=>saveMeet(''));on('qaSend',sendAnswer);on('tipX',()=>{L.tipDone=1;saveL();render()});
  on('toHug',()=>{tab='hug';render()});on('toHug2',()=>{tab='hug';render()});
  on('quickHug',()=>{c.feels=['Cheer up','Safe'];tab='hug';render()});
  on('openPending',()=>{const h=[...hugs].sort((a,b)=>a.ts-b.ts).find(h=>h.from!==me&&!h.opened);h&&openHug(h)});
@@ -491,7 +496,7 @@ function attach(cd){
   if(!s.metadata.fromCache){clearTimeout(stT);stale=false}
   if(!s.exists){if(!s.metadata.fromCache){couple=null;L.code='';saveL();code=''}render();return}
   const was=(couple?.members||[]).length;couple=s.data();
-  if(MYTZ&&(couple.members||[]).includes(me)&&(couple.tz||{})[me]!==MYTZ&&!s.metadata.hasPendingWrites)db.doc(COL+'/'+cd).update({['tz.'+me]:MYTZ}).catch(()=>{});
+  if((couple.members||[]).includes(me)&&!(couple.tz||{})[me]&&!s.metadata.hasPendingWrites){const z=(me===joinerOf()&&couple.hint?.city)||MYTZ;if(z)db.doc(COL+'/'+cd).update({['tz.'+me]:z}).catch(()=>{})}
   if(was===1&&(couple.members||[]).length===2){toast(t("{p} joined. You're connected!",{p:P()}));vib([80,60,160]);burst(60)}
   if(!overOpen())render();
  },e=>{clearTimeout(stT);if(e?.code==='permission-denied'){leave();toast(t("This phone isn't in that space any more"))}else fail(e,'load your space')}));
@@ -510,7 +515,7 @@ function attach(cd){
   qa={};s.docs.forEach(d=>qa[d.id]=d.data());qaFirst=false;
   if(!overOpen()&&!(document.activeElement&&document.activeElement.id==='qaIn'))render();
  },e=>console.warn('qa',e)));
- clearInterval(clockIv);clockIv=setInterval(()=>{const c=$('clocks');if(c&&couple&&tab==='home')c.outerHTML=clocks()},30000);
+ clearInterval(clockIv);clockIv=setInterval(()=>{const c=$('clocks');if(c&&couple&&tab==='home'&&!clockEdit){c.outerHTML=clocks();app.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{clockEdit=b.dataset.clock;render()})}},30000);
  unsubs.push(db.collection(`${COL}/${cd}/msgs`).orderBy('ts','desc').limit(300).onSnapshot(s=>{
   const before=msgs.length;msgs=s.docs.map(d=>({...d.data(),id:d.id})).reverse();
   if(msgs.length>before&&before&&msgs[msgs.length-1].from!==me&&tab!=='chat'&&!overOpen())toast(`${P()}: ${String(msgs[msgs.length-1].text).slice(0,60)}`);
@@ -541,6 +546,10 @@ async function joinSpace(){
  }catch(e){if(e?.code==='permission-denied')toast(t('That space already has two people'));else fail(e,'join')}
 }
 function leave(){unsubs.forEach(u=>u());unsubs=[];couple=null;code='';L.code='';saveL();hugs=[];msgs=[];tab='home';render()}
+async function saveCity(){
+ const id=clockEdit,v=$('clockSel')?.value||'';if(!id||!v)return;
+ try{await db.doc(COL+'/'+code).update({['tz.'+id]:v});clockEdit=null;render()}catch(e){fail(e,'save the city')}
+}
 async function saveMeet(v){
  const d=v===''?'':($('meetD')?.value||'');
  if(v!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast(t('Pick a date first'));return}
