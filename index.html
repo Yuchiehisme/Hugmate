@@ -72,7 +72,7 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--
 nav button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mute);font-weight:500;position:relative}
 nav button[aria-current=page]{color:var(--blue);font-weight:700}
 nav .badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
-svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.btn svg.i{stroke-width:2.4}.composer .btn{box-shadow:0 2px 6px rgba(15,27,45,.12)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}
 .av{width:54px;height:54px;border-radius:27px;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;font-size:21px;color:#fff;background:var(--blue)}
 .av.p{background:var(--pink)}
@@ -192,7 +192,7 @@ nav button[aria-current=page]{color:#B9ADA0}
 .hugzone{background:linear-gradient(180deg,light-dark(#F3DDE2,#2A2230) 0%,light-dark(#F5F5F5,#141D2E) 39%,light-dark(#F5F5F5,#141D2E) 75%,light-dark(#E0EAF6,#1F2A40) 100%)}
 .hugtxt{color:var(--pink)}
 .btn.ghost{background:#B8BEDA;color:#fff}
-#sendC{background:#B8BEDA!important}
+#sendC{background:#B8BEDA!important}.scr>*{flex-shrink:0}
 .lvl button[aria-pressed=true]{background:#B5C7BE}
 .hc{background:#DBB4BC;box-shadow:0 6px 18px rgba(219,180,188,.35)}
 .hc.me{background:#99BBD4;box-shadow:0 6px 18px rgba(153,187,212,.35)}
@@ -376,7 +376,7 @@ function compose(){
   <input type="range" id="dur" min="3" max="30" value="${c.dur}" style="width:100%;margin-top:6px;accent-color:var(--pink)" aria-label="${t('Hug length in seconds')}"></div>
  <div class="card"><h3>${t('What it should feel like')}</h3><div class="chips">${FEELS.map(f=>`<button class="chip f" data-feel="${esc(f)}" aria-pressed="${c.feels.includes(f)}">${t(f)}</button>`).join('')}</div><div class="mute" style="margin-top:8px">${t('Pick up to 4.')}</div></div>
  <div class="card"><h3>${t('Add a message')}</h3><textarea id="note" rows="3" maxlength="300" placeholder="${t('Something only {p} should read…',{p:P()})}">${esc(c.note)}</textarea></div>
- <button class="btn w" id="sendC" style="background:var(--pink);height:54px;font-weight:800;font-size:17px;letter-spacing:.01em" ${readOnly||busy?'disabled':''}>${ic('send','style="width:18px;height:18px"')} ${t('Send hug to {p}',{p:P()})}</button>
+ <button class="btn w" id="sendC" style="background:var(--pink);height:52px" ${readOnly||busy?'disabled':''}>${ic('send','style="width:21px;height:21px;fill:currentColor;stroke-width:2.4"')} ${t('Send hug to {p}',{p:P()})}</button>
  </div>`;
 }
 function hugCard(h){
@@ -394,7 +394,7 @@ function chatV(){
   prev=it});
  return `<div class="top" style="padding-bottom:10px;border-bottom:1px solid var(--line)"><div class="row"><div class="av p" style="width:38px;height:38px;font-size:16px;margin:0">${P().slice(0,1)}</div><b>${P()}</b></div><button class="pill" id="toHug2">${ic('hug','style="width:16px;height:16px"')} ${t('Hug')}</button></div>
  <div class="chat" id="chat">${items.length?'':`<p class="mute" style="text-align:center;margin:auto">${t('Say hi, or send your first hug.')}</p>`}${out}</div>
- <form class="composer" id="cform"><input type="text" id="cin" maxlength="500" placeholder="${t('Message {p}',{p:P()})}" aria-label="${t('Message')}" autocomplete="off" ${readOnly?'disabled':''}><button class="btn" aria-label="${t('Send')}" ${readOnly?'disabled':''}>${ic('send','style="width:18px;height:18px"')}</button></form>`;
+ <form class="composer" id="cform"><input type="text" id="cin" maxlength="500" placeholder="${t('Message {p}',{p:P()})}" aria-label="${t('Message')}" autocomplete="off" ${readOnly?'disabled':''}><button class="btn" aria-label="${t('Send')}" ${readOnly?'disabled':''}>${ic('send','style="width:21px;height:21px;fill:currentColor;stroke-width:2.4"')}</button></form>`;
 }
 function render(){
  if(!db){return}
@@ -523,7 +523,7 @@ function reveal(){
  <div class="quick">${(mine||readOnly?[]:['♥ Hug back','Needed that','Miss you more','Again please']).map(q=>`<button data-q="${esc(q)}">${esc(t(q))}</button>`).join('')}</div>
  <div class="thread" id="thread"></div>`}`;
  o.querySelector('.composer')?.remove();
- if(!h._pv&&!readOnly){o.insertAdjacentHTML('beforeend',`<form class="composer" id="oform"><input type="text" id="oin" maxlength="500" placeholder="${t('Reply to this hug…')}" aria-label="${t('Reply to this hug')}" autocomplete="off"><button class="btn" aria-label="Send">${ic('send','style="width:18px;height:18px"')}</button></form>`);
+ if(!h._pv&&!readOnly){o.insertAdjacentHTML('beforeend',`<form class="composer" id="oform"><input type="text" id="oin" maxlength="500" placeholder="${t('Reply to this hug…')}" aria-label="${t('Reply to this hug')}" autocomplete="off"><button class="btn" aria-label="Send">${ic('send','style="width:21px;height:21px;fill:currentColor;stroke-width:2.4"')}</button></form>`);
   $('oform').onsubmit=e=>{e.preventDefault();const v=$('oin').value.trim();if(!v)return;$('oin').value='';sendMsg(v,h.id)}}
  drawThread();
  $('reveal').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q.startsWith('♥')){closeOver();sendHug({style:h.style,str:tight,dur:+h.dur||8,feels:['Love you'],note:''})}else sendMsg(t(q),h.id)});
