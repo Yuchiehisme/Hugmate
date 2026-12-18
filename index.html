@@ -13,8 +13,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HUGMATE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 
 :root{color-scheme:light dark;
@@ -22,7 +20,7 @@
 --line:light-dark(#E3E9F2,#243049);--blue:#2563EB;--soft:light-dark(color-mix(in srgb,var(--blue) 10%,#fff),color-mix(in srgb,var(--blue) 22%,#0B1220));--soft2:light-dark(color-mix(in srgb,var(--blue) 17%,#fff),color-mix(in srgb,var(--blue) 32%,#0B1220));--pink:#F25C7A;--desk:light-dark(var(--deskL,#2563EB),#0A1A3F);--pinkd:color-mix(in srgb,var(--pink) 72%,#000);--pinkl:color-mix(in srgb,var(--pink) 14%,#fff);--r:22px;--rb:23px;--font:Inter;--sideInk:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 var(--font),Inter,"Noto Sans TC",-apple-system,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang TC","Helvetica Neue","Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid #93B4F8;outline-offset:2px}
@@ -114,10 +112,10 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mom .ph{height:170px;border-radius:16px;background-size:cover;background-position:center}
 .who{font-size:12px;font-weight:700}
 .feed{display:flex;flex-direction:column;gap:12px}
-.chat{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px}
-.b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.4;background:var(--card);align-self:flex-start;border-bottom-left-radius:6px;box-shadow:0 1px 3px rgba(15,27,45,.06);overflow-wrap:anywhere}
-.b.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px}
-.b small{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.chat{flex:1;overflow-y:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:2px}
+.b{position:relative;max-width:75%;padding:7px 13px 8px;border-radius:19px;font-size:16px;line-height:1.3;letter-spacing:-.01em;background:var(--card);align-self:flex-start;overflow-wrap:anywhere}.b.tail{margin-bottom:8px}.b.tail::after{content:"";position:absolute;bottom:0;left:-6px;width:20px;height:20px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M0 0H13C13 9 14.5 16 20 20C15 20.4 11 19.4 8.2 17.4C5.6 19.2 3 20 0 20Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M0 0H13C13 9 14.5 16 20 20C15 20.4 11 19.4 8.2 17.4C5.6 19.2 3 20 0 20Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;transform:scaleX(-1)}.b.me.tail::after{left:auto;right:-6px;transform:none}.b .re{display:block;font-size:12px;opacity:.7;margin-bottom:1px}.ts{align-self:center;font-size:11px;color:var(--mute);margin:10px 0 6px;font-weight:500}.chat .hc{margin:4px 0 8px}
+.b.me{align-self:flex-end;background:var(--blue);color:#fff}
+.b small{display:block;font-size:11px;opacity:.65;margin-top:2px}.thread .b small{display:none}
 .hc{align-self:flex-start;width:78%;border-radius:20px;padding:14px;background:linear-gradient(135deg,var(--pink),color-mix(in srgb,var(--pink) 55%,#fff));color:#fff;text-align:left;box-shadow:0 6px 18px rgba(242,92,122,.3)}
 .hc.me{align-self:flex-end;background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 55%,#fff));box-shadow:0 6px 18px rgba(37,99,235,.3)}
 .hc b{display:block;font-size:16px}
@@ -150,7 +148,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .embrace{width:120px;height:120px;margin:0 auto}
 .embrace .arm{animation:squeeze var(--br,3.2s) ease-in-out infinite;transform-origin:60px 66px}
 @keyframes squeeze{50%{transform:scale(var(--sq,.88))}}
-.thread{display:flex;flex-direction:column;gap:6px}
+.thread{display:flex;flex-direction:column;gap:2px;padding:0 6px}
 .thread .b{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}
 .thread .b.me{background:#fff;color:var(--pinkd)}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
@@ -183,7 +181,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .pcode{background:#F3F5F9;color:#5B76A0;padding:10px}
 .scr input[type=text],.scr select{height:46px;padding:0 14px;border-color:#E3E9F2}
 .b{background:#B8BEDA;color:#5B6678}
-.b.me{background:#fff;color:#5B6678;box-shadow:0 1px 3px rgba(15,27,45,.06)}
+.b.me{background:#fff;color:#5B6678}
 .b small{opacity:.7}
 #toHug2{background:#DBB4BC;color:#5B6678}
 #cform .btn{background:#F5F7FB;color:#DBB4BC}
@@ -231,7 +229,7 @@ nav button[aria-current=page]{color:#B9ADA0}
     <div class="env">
       <button class="big" id="openBtn" aria-label="Open the hug"><svg width="80" height="80" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DBB4BC" d="M12 21s-8-5-8-11.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 16 12 21 12 21z"/></svg></button>
       <h2 id="envT"></h2>
-      <p>Tap the heart to open it</p>
+      <p id="openTxt">Tap the heart to open it</p>
     </div>
     <div class="reveal" id="reveal"></div>
   </div>
@@ -253,16 +251,21 @@ const ICON={home:'<path d="M3 11l9-7 9 7v9H3z"/>',hug:'<path d="M12 20s-7-4.4-7-
 const LOGO='<svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82 C30 68 15 54 15 38 C15 26 24 18 34 18 C42 18 47 23 50 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M50 82 C70 68 85 54 85 38 C85 26 76 18 66 18 C58 18 52 23 45 33" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="9" stroke-linecap="round"/></svg>';
 const LOGOBG='<svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#5B76A0"/><path d="M50 82 C30 68 15 54 15 38 C15 26 24 18 34 18 C42 18 47 23 50 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M50 82 C70 68 85 54 85 38 C85 26 76 18 66 18 C58 18 52 23 45 33" fill="none" stroke="#BFD4FB" stroke-width="9" stroke-linecap="round"/></svg>';
 const LKEY='hugmate-live-v1';
+const ZH={"Bear hug": "熊抱", "Arms all the way round, squeeze tight": "雙手整個環抱，緊緊抱住", "Gentle hug": "輕輕抱", "Soft and slow, like a blanket": "軟軟慢慢的，像蓋著毯子", "Back hug": "背後抱", "From behind, chin on your shoulder": "從背後抱住，下巴靠在你肩上", "Heartbeat hug": "心跳抱", "Ear to chest, feel my heartbeat": "耳朵貼著胸口，聽我的心跳", "Warm": "溫暖", "Safe": "安心", "Missing you": "想你", "Proud of you": "以你為傲", "Cheer up": "打起精神", "Sleepy cuddle": "想睡的抱抱", "Sorry": "對不起", "Love you": "愛你", "You got this": "你可以的", "Wish you were here": "好希望你在身邊", "Calm": "平靜", "Happy": "開心", "Tired": "好累", "Anxious": "焦慮", "Sad": "難過", "No check-in": "還沒分享心情", "Barely there": "輕輕碰", "Soft": "柔柔的", "Snug": "剛剛好", "Tight": "緊緊的", "Squeeze!": "用力抱！", "♥ Hug back": "♥ 回抱", "Needed that": "正需要這個", "Miss you more": "我更想你", "Again please": "再抱一次", "You": "你", "Your partner": "另一半", "Not set": "未設定", "Taipei": "台北", "Tokyo": "東京", "Seoul": "首爾", "Singapore": "新加坡", "Hong Kong": "香港", "London": "倫敦", "Paris": "巴黎", "Berlin": "柏林", "New York": "紐約", "Los Angeles": "洛杉磯", "Toronto": "多倫多", "Sydney": "雪梨", "Melbourne": "墨爾本", "A special hug from the special person...": "來自特別的人的特別擁抱…", "Add HUGMATE to your home screen first.": "先把 HUGMATE 加到主畫面。", "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.": "在 Safari 按<b>分享</b>，再按<b>加入主畫面</b>。", "In the browser menu, tap <b>Install app</b> or <b>Add to Home screen</b>.": "在瀏覽器選單按<b>安裝應用程式</b>或<b>加到主畫面</b>。", "Then open it from the new icon and connect there, so your space stays on that icon.": "然後從新的圖示打開，在那裡配對，你們的空間就會留在那個圖示裡。", "Hide this tip": "隱藏提示", "About you two": "關於你們", "Your name": "你的名字", "Your partner's name": "另一半的名字", "Where they live": "對方住在哪裡", "e.g. Abbie": "例如 Abbie", "e.g. Alex": "例如 Alex", "Invite your partner": "邀請另一半", "Tap <b>Connect</b> first, then send them this code. It only works after you tap Connect.": "先按 <b>Connect 連線</b>，再把這組碼傳給對方。要按了之後這組碼才會生效。", "Your code": "你的配對碼", "Connect": "Connect 連線", "Got a code from your partner?": "對方給了你配對碼嗎？", "6-digit code": "6 位數配對碼", "e.g. 482 913": "例如 482 913", "Join with this code": "用這組碼加入", "Waiting for your partner": "等待另一半加入", "Send them this code. When they join on their phone, this screen moves on by itself.": "把這組碼傳給對方。對方在手機上加入後，這個畫面會自動往下走。", "Copy code": "複製配對碼", "Got a code from your partner instead?": "還是對方給了你配對碼？", "Use a different code": "改用別組碼", "Your space code": "你們的空間碼", "Can't reach the server right now. What you see may be out of date.": "現在連不上伺服器，看到的內容可能不是最新的。", "{p} sent you a hug": "{p} 送你一個抱抱", "{p} sent you {n} hugs": "{p} 送你 {n} 個抱抱", "Tap to open": "點一下打開", "Probably asleep": "可能在睡覺", "Awake": "醒著", "hugs sent": "送出的抱抱", "hugs received": "收到的抱抱", "messages": "訊息", "{p} is feeling <b>{m}</b>. Send a hug?": "{p} 現在覺得<b>{m}</b>，要送個抱抱嗎？", "Hug": "抱抱", "Press and hold. The longer, the longer the hug.": "按住不放，按越久，抱越久。", "Press and hold to send a hug": "按住送出抱抱", "Quick hug for {p}": "快速抱一下 {p}", "Compose a hug": "自訂抱抱", "How are you feeling?": "你現在心情如何？", "{p} sees this right away.": "{p} 會馬上看到。", "Leave this space on this phone": "在這支手機離開這個空間", "Preview": "預覽", "Hug style": "抱抱方式", "How tight": "抱多緊", "Tightness {n}": "緊度 {n}", "How long": "抱多久", "{n} sec": "{n} 秒", "Hug length in seconds": "抱抱秒數", "What it should feel like": "想傳達的感覺", "Pick up to 4.": "最多選 4 個。", "Add a message": "加一段話", "Something only {p} should read…": "只想讓 {p} 看到的話…", "Send hug to {p}": "把抱抱送給 {p}", "Opened ♥": "已打開 ♥", "Sent": "已送出", "Replay": "再看一次", "Open hug": "打開抱抱", "Say hi, or send your first hug.": "打聲招呼，或送出第一個抱抱吧。", "Re: {s}": "回覆：{s}", "Message {p}": "傳訊息給 {p}", "Message": "訊息", "Send": "送出", "Home": "首頁", "Chat": "聊天", "Main": "主選單", "Add your name first": "請先填你的名字", "The code has 6 digits": "配對碼是 6 位數", "That code isn't open yet. Ask your partner to tap Connect first, then try again.": "這組碼還沒開通。請對方先按 Connect 連線，再試一次。", "That space already has two people": "這個空間已經有兩個人了", "Code copied": "已複製配對碼", "Your code is {c}": "你的配對碼是 {c}", "{p} joined. You're connected!": "{p} 加入了，你們連上了！", "{p} sent you a hug ♥": "{p} 送你一個抱抱 ♥", "{p} opened your hug": "{p} 打開了你的抱抱", "This phone isn't in that space any more": "這支手機已經不在那個空間裡了", "{p} can see you're {m}": "{p} 看得到你現在{m}", "{s} sent to {p}": "{s} 已送給 {p}", "Couldn't {w}: this phone isn't part of that space": "沒辦法{w}：這支手機不在那個空間裡", "Today's free limit is used up. Try again tomorrow.": "今天的免費額度用完了，明天再試。", "You're offline. Try again in a moment.": "你現在離線，等一下再試。", "Couldn't {w}. Try again.": "沒辦法{w}，請再試一次。", "load your space": "載入空間", "load hugs": "載入抱抱", "load messages": "載入訊息", "create your space": "建立空間", "join": "加入", "save your mood": "儲存心情", "send the hug": "送出抱抱", "send the message": "送出訊息", "mark it opened": "標記已打開", "Tap the heart to open it": "點愛心打開", "Close": "關閉", "Open the hug": "打開抱抱", "Preview · how {p} will see it": "預覽 · {p} 看到的樣子", "You sent": "你送出的", "{p} sent you": "{p} 送給你", "{n} seconds · {d}": "{n} 秒 · {d}", "Looks good, send it": "看起來不錯，送出", "Reply to this hug…": "回覆這個抱抱…", "Reply to this hug": "回覆這個抱抱", "Almost ready": "快好了", "Can't connect": "連不上", "Check your internet, then reopen HUGMATE.": "檢查一下網路，再重新打開 HUGMATE。", "Try again": "再試一次", "Language": "語言"};
 const $=id=>document.getElementById(id);
 const app=$('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,s='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${s}>${ICON[n]}</svg>`;
-const styleOf=k=>STYLES.find(s=>s[0]===k)||STYLES[0];
-const moodName=k=>(MOODS.find(m=>m[1]===k)||['No check-in'])[0];
+const styleOf=k=>{const s=STYLES.find(s=>s[0]===k)||STYLES[0];return [s[0],t(s[1]),t(s[2])]};
+const moodName=k=>t((MOODS.find(m=>m[1]===k)||['No check-in'])[0]);
 const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let toastT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),Math.max(3000,t.length*70))};
 let L={};try{L=JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){}
+let LANG=L.lang||(/^zh/i.test(navigator.language||'')?'zh':'en');document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
+const t=(k,v={})=>String(LANG==='zh'&&ZH[k]!=null?ZH[k]:k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+const langBtn=()=>`<button class="pill" id="lang" aria-label="${t('Language')}">${LANG==='zh'?'EN':'中文'}</button>`;
+const setLang=l=>{LANG=l;L.lang=l;saveL();document.documentElement.lang=l==='zh'?'zh-Hant':'en';const e=$('openTxt');if(e)e.textContent=t('Tap the heart to open it');render()};
 const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 
 /* state */
@@ -270,10 +273,10 @@ let db=null,me=null,code=L.code||'',couple=null,hugs=[],msgs=[],tab='home',busy=
 let c={style:'bear',str:3,dur:8,feels:['Missing you'],note:''};
 let unsubs=[],hugsFirst=true,curHug=null;
 const other=()=>couple?(couple.members||[]).find(m=>m!==me):null;
-const nameOf=id=>esc((couple?.names||{})[id]||(id===me?'You':(couple?.hint?.partner||'Your partner')));
+const nameOf=id=>esc((couple?.names||{})[id]||(id===me?t('You'):(couple?.hint?.partner||t('Your partner'))));
 const P=()=>nameOf(other());
 
-const fail=(e,what)=>{console.warn(what,e);if(e?.code==='permission-denied')toast("Couldn't "+what+": this phone isn't part of that space");else if(e?.code==='resource-exhausted')toast("Today's free limit is used up. Try again tomorrow.");else if(e?.code==='unavailable')toast("You're offline. Try again in a moment.");else toast("Couldn't "+what+'. Try again.')};
+const fail=(e,what)=>{console.warn(what,e);const w=t(what);if(e?.code==='permission-denied')toast(t("Couldn't {w}: this phone isn't part of that space",{w}));else if(e?.code==='resource-exhausted')toast(t("Today's free limit is used up. Try again tomorrow."));else if(e?.code==='unavailable')toast(t("You're offline. Try again in a moment."));else toast(t("Couldn't {w}. Try again.",{w}))};
 
 /* ---------- screens ---------- */
 const CITIES=[['','Not set'],['Asia/Taipei','Taipei'],['Asia/Tokyo','Tokyo'],['Asia/Seoul','Seoul'],['Asia/Singapore','Singapore'],['Asia/Hong_Kong','Hong Kong'],['Europe/London','London'],['Europe/Paris','Paris'],['Europe/Berlin','Berlin'],['America/New_York','New York'],['America/Los_Angeles','Los Angeles'],['America/Toronto','Toronto'],['Australia/Sydney','Sydney'],['Australia/Melbourne','Melbourne']];
@@ -285,102 +288,111 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function installTip(){
  if(standalone()||L.tipDone)return '';
- const how=isIOS()?'In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.':'In the browser menu, tap <b>Install app</b> or <b>Add to Home screen</b>.';
- return `<div class="banner" style="display:flex;gap:10px;align-items:flex-start"><span style="flex:1"><b>Add HUGMATE to your home screen first.</b> ${how} Then open it from the new icon and connect there, so your space stays on that icon.</span><button id="tipX" aria-label="Hide this tip" style="font-size:20px;line-height:1">×</button></div>`;
+ const how=t(isIOS()?'In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.':'In the browser menu, tap <b>Install app</b> or <b>Add to Home screen</b>.');
+ return `<div class="banner" style="display:flex;gap:10px;align-items:flex-start"><span style="flex:1"><b>${t('Add HUGMATE to your home screen first.')}</b> ${how} ${t('Then open it from the new icon and connect there, so your space stays on that icon.')}</span><button id="tipX" aria-label="${t('Hide this tip')}" style="font-size:20px;line-height:1">×</button></div>`;
 }
 function setup(){
  if(!L.pending){L.pending=newCode();saveL()}
  return `<div class="scr" style="padding-top:40px">
- <div class="hero" style="padding:0 0 6px"><div class="brand" style="font-size:26px;color:#5B76A0">HUGMATE</div><p style="margin:0;font-size:15px;color:#5B6678">A special hug from the special person...</p></div>
+ <div style="display:flex;justify-content:flex-end;margin:-24px 0 4px">${langBtn()}</div>
+ <div class="hero" style="padding:0 0 6px"><div class="brand" style="font-size:26px;color:#5B76A0">HUGMATE</div><p style="margin:0;font-size:15px;color:#5B6678">${t('A special hug from the special person...')}</p></div>
  ${installTip()}
  <div class="card" style="display:flex;flex-direction:column;gap:12px">
-  <h2 class="ch">About you two</h2>
-  <label class="f">Your name<input type="text" id="fName" maxlength="20" value="${esc(L.name||'')}" placeholder="e.g. Abbie"></label>
-  <label class="f">Your partner's name<input type="text" id="fP" maxlength="20" value="${esc(L.pname||'')}" placeholder="e.g. Alex"></label>
-  <label class="f">Where they live<select id="fCity">${CITIES.map(c=>`<option value="${c[0]}" ${(L.city||'')===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></label>
+  <h2 class="ch">${t("About you two")}</h2>
+  <label class="f">${t('Your name')}<input type="text" id="fName" maxlength="20" value="${esc(L.name||'')}" placeholder="${t('e.g. Abbie')}"></label>
+  <label class="f">${t("Your partner's name")}<input type="text" id="fP" maxlength="20" value="${esc(L.pname||'')}" placeholder="${t('e.g. Alex')}"></label>
+  <label class="f">${t('Where they live')}<select id="fCity">${CITIES.map(c=>`<option value="${c[0]}" ${(L.city||'')===c[0]?'selected':''}>${t(c[1])}</option>`).join('')}</select></label>
  </div>
  <div class="card" style="display:flex;flex-direction:column;gap:10px">
-  <h2 class="ch">Invite your partner</h2>
-  <p style="margin:0;font-size:13px;color:#5B6678">Tap <b>Connect</b> first, then send them this code. It only works after you tap Connect.</p>
-  <div class="code pcode" aria-label="Your code">${fmtCode(L.pending)}</div>
-  <button class="btn w" id="create" style="background:#B8BEDA">Connect</button>
+  <h2 class="ch">${t("Invite your partner")}</h2>
+  <p style="margin:0;font-size:13px;color:#5B6678">${t('Tap <b>Connect</b> first, then send them this code. It only works after you tap Connect.')}</p>
+  <div class="code pcode" aria-label="${t('Your code')}">${fmtCode(L.pending)}</div>
+  <button class="btn w" id="create" style="background:#B8BEDA">${t('Connect')}</button>
  </div>
  <div class="card" style="display:flex;flex-direction:column;gap:10px">
-  <h2 class="ch">Got a code from your partner?</h2>
-  <label class="f">6-digit code<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="e.g. 482 913" autocomplete="off"></label>
-  <button class="btn ghost w" id="join">Join with this code</button>
+  <h2 class="ch">${t("Got a code from your partner?")}</h2>
+  <label class="f">${t('6-digit code')}<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="${t('e.g. 482 913')}" autocomplete="off"></label>
+  <button class="btn ghost w" id="join">${t('Join with this code')}</button>
  </div></div>`;
 }
 function waiting(){
  return `<div class="center" style="text-align:center">
  ${LOGOBG.replace('<svg','<svg style="margin:0 auto"')}
- <h2>Waiting for your partner</h2>
- <p class="mute" style="font-size:15px;margin:0">Send them this code. When they join on their phone, this screen moves on by itself.</p>
- <div class="code pcode" aria-label="Your code">${fmtCode(esc(code))}</div>
- <button class="btn ghost w" id="copyCode">Copy code</button>
+ <div style="position:absolute;top:14px;right:16px">${langBtn()}</div>
+ <h2>${t('Waiting for your partner')}</h2>
+ <p class="mute" style="font-size:15px;margin:0">${t('Send them this code. When they join on their phone, this screen moves on by itself.')}</p>
+ <div class="code pcode" aria-label="${t('Your code')}">${fmtCode(esc(code))}</div>
+ <button class="btn ghost w" id="copyCode">${t('Copy code')}</button>
  <div class="card" style="display:flex;flex-direction:column;gap:10px;text-align:left;width:100%">
-  <h2 class="ch">Got a code from your partner instead?</h2>
-  <label class="f">6-digit code<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="e.g. 482 913" autocomplete="off"></label>
-  <button class="btn ghost w" id="join">Join with this code</button>
+  <h2 class="ch">${t('Got a code from your partner instead?')}</h2>
+  <label class="f">${t('6-digit code')}<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="${t('e.g. 482 913')}" autocomplete="off"></label>
+  <button class="btn ghost w" id="join">${t('Join with this code')}</button>
  </div>
- <button class="btn ghost w" id="leave" style="color:#fff">Use a different code</button>
+ <button class="btn ghost w" id="leave" style="color:#fff">${t('Use a different code')}</button>
  </div>`;
 }
 function home(){
  const pend=hugs.filter(h=>h.from!==me&&!h.opened);
  const moods=couple.moods||{},pm=moods[other()]?.mood,mm=moods[me]?.mood;
  const low=LOW.includes(pm);
- return `<div class="top"><div class="brand">HUG<b>MATE</b></div><span class="pill" title="Your space code">#${esc(code)}</span></div>
+ return `<div class="top"><div class="brand">HUG<b>MATE</b></div><span class="row" style="gap:6px">${langBtn()}<span class="pill" title="${t('Your space code')}">#${esc(code)}</span></span></div>
  <div class="scr">
-  ${stale?`<div class="banner">Can't reach the server right now. What you see may be out of date.</div>`:''}
- ${pend.length?`<button class="inbox" id="openPending"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="fill:#fff;flex:none">${HEART}</svg><span style="flex:1"><b>${P()} sent you ${pend.length>1?pend.length+' hugs':'a hug'}</b><br>Tap to open</span><span style="font-size:22px">›</span></button>`:''}
+  ${stale?`<div class="banner">${t("Can't reach the server right now. What you see may be out of date.")}</div>`:''}
+ ${pend.length?`<button class="inbox" id="openPending"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="fill:#fff;flex:none">${HEART}</svg><span style="flex:1"><b>${pend.length>1?t('{p} sent you {n} hugs',{p:P(),n:pend.length}):t('{p} sent you a hug',{p:P()})}</b><br>${t('Tap to open')}</span><span style="font-size:22px">›</span></button>`:''}
  <div class="card">
   <div class="duo">
    <div><div class="av">${nameOf(me).slice(0,1)}</div><b>${nameOf(me)}</b><br><span class="mood">${moodName(mm)}</span></div>
    <div>${ic('hug','style="width:28px;height:28px;fill:var(--pink);stroke:var(--pink)"')}</div>
    <div><div class="av p">${P().slice(0,1)}</div><b>${P()}</b><br><span class="mood ${low?'low':''}">${moodName(pm)}</span></div>
   </div>
-  ${pCity()&&couple.members[0]===me?(()=>{const t=pTime(pCity()[0]);return `<div class="row sp" style="margin-top:12px;background:var(--bg);border-radius:14px;padding:9px 12px;font-size:14px"><span>${pCity()[1]} · ${t.t}</span><span class="mute">${t.sleep?'Probably asleep':'Awake'}</span></div>`})():''}
-  <div class="stats"><div><b>${hugs.filter(h=>h.from===me).length}</b><span>hugs sent</span></div><div><b>${hugs.filter(h=>h.from!==me).length}</b><span>hugs received</span></div><div><b>${msgs.length}</b><span>messages</span></div></div>
+  ${pCity()&&couple.members[0]===me?(()=>{const tm=pTime(pCity()[0]);return `<div class="row sp" style="margin-top:12px;background:var(--bg);border-radius:14px;padding:9px 12px;font-size:14px"><span>${t(pCity()[1])} · ${tm.t}</span><span class="mute">${tm.sleep?t('Probably asleep'):t('Awake')}</span></div>`})():''}
+  <div class="stats"><div><b>${hugs.filter(h=>h.from===me).length}</b><span>${t('hugs sent')}</span></div><div><b>${hugs.filter(h=>h.from!==me).length}</b><span>${t('hugs received')}</span></div><div><b>${msgs.length}</b><span>${t('messages')}</span></div></div>
  </div>
- ${low?`<div class="alert"><span style="flex:1">${P()} is feeling <b>${esc(moodName(pm).toLowerCase())}</b>. Send a hug?</span><button class="btn" id="quickHug">Hug</button></div>`:''}
+ ${low?`<div class="alert"><span style="flex:1">${t('{p} is feeling <b>{m}</b>. Send a hug?',{p:P(),m:esc(moodName(pm).toLowerCase())})}</span><button class="btn" id="quickHug">${t('Hug')}</button></div>`:''}
  <div class="card hugzone">
-  <div class="mute">Press and hold. The longer, the longer the hug.</div>
-  <button class="hugbtn" id="hugBtn" aria-label="Press and hold to send a hug" ${readOnly?'disabled':''}>
+  <div class="mute">${t('Press and hold. The longer, the longer the hug.')}</div>
+  <button class="hugbtn" id="hugBtn" aria-label="${t('Press and hold to send a hug')}" ${readOnly?'disabled':''}>
    <svg class="ring" viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="72" fill="none" stroke="var(--soft2)" stroke-width="8"/><circle id="ringP" cx="78" cy="78" r="72" fill="none" style="stroke:var(--pink)" stroke-width="8" stroke-linecap="round" stroke-dasharray="453" stroke-dashoffset="453"/></svg>
    <span class="core">${LOGO}</span>
   </button>
-  <div class="hugtxt" id="hugTxt">Quick hug for ${P()}</div>
-  <button class="btn ghost" id="toHug">${ic('hug','style="width:18px;height:18px"')} Compose a hug</button>
+  <div class="hugtxt" id="hugTxt">${t('Quick hug for {p}',{p:P()})}</div>
+  <button class="btn ghost" id="toHug">${ic('hug','style="width:18px;height:18px"')} ${t('Compose a hug')}</button>
  </div>
- <div class="card"><h3>How are you feeling?</h3>
-  <div class="chips">${MOODS.map(m=>`<button class="chip" data-mood="${m[1]}" aria-pressed="${mm===m[1]}">${m[0]}</button>`).join('')}</div>
-  <div class="mute" style="margin-top:8px">${P()} sees this right away.</div></div>
- <button class="btn ghost w" id="leave" style="color:var(--mute);background:transparent">Leave this space on this phone</button>
+ <div class="card"><h3>${t('How are you feeling?')}</h3>
+  <div class="chips">${MOODS.map(m=>`<button class="chip" data-mood="${m[1]}" aria-pressed="${mm===m[1]}">${t(m[0])}</button>`).join('')}</div>
+  <div class="mute" style="margin-top:8px">${t('{p} sees this right away.',{p:P()})}</div></div>
+ <button class="btn ghost w" id="leave" style="color:var(--mute);background:transparent">${t('Leave this space on this phone')}</button>
  </div>`;
 }
 function compose(){
- return `<div class="top"><div class="ttl">Compose a hug</div><button class="pill" id="preview">Preview</button></div>
+ return `<div class="top"><div class="ttl">${t('Compose a hug')}</div><button class="pill" id="preview">${t('Preview')}</button></div>
  <div class="scr">
- <div class="card"><h3>Hug style</h3><div class="styles">${STYLES.map(s=>`<button data-style="${s[0]}" aria-pressed="${c.style===s[0]}"><b>${s[1]}</b><span>${s[2]}</span></button>`).join('')}</div></div>
- <div class="card"><div class="row sp"><h3 style="margin:0">How tight</h3><span class="mute">${['','Barely there','Soft','Snug','Tight','Squeeze!'][c.str]}</span></div>
-  <div class="lvl" style="margin-top:10px">${[1,2,3,4,5].map(n=>`<button data-str="${n}" aria-pressed="${c.str>=n}" aria-label="Tightness ${n}"><svg viewBox="0 0 24 24">${HEART}</svg></button>`).join('')}</div>
-  <div class="row sp" style="margin-top:14px"><h3 style="margin:0">How long</h3><b id="durV">${c.dur} sec</b></div>
-  <input type="range" id="dur" min="3" max="30" value="${c.dur}" style="width:100%;margin-top:6px;accent-color:var(--pink)" aria-label="Hug length in seconds"></div>
- <div class="card"><h3>What it should feel like</h3><div class="chips">${FEELS.map(f=>`<button class="chip f" data-feel="${esc(f)}" aria-pressed="${c.feels.includes(f)}">${f}</button>`).join('')}</div><div class="mute" style="margin-top:8px">Pick up to 4.</div></div>
- <div class="card"><h3>Add a message</h3><textarea id="note" rows="3" maxlength="300" placeholder="Something only ${P()} should read…">${esc(c.note)}</textarea></div>
- <button class="btn w" id="sendC" style="background:var(--pink);height:52px" ${readOnly||busy?'disabled':''}>${ic('send','style="width:18px;height:18px"')} Send hug to ${P()}</button>
+ <div class="card"><h3>${t('Hug style')}</h3><div class="styles">${STYLES.map(s=>`<button data-style="${s[0]}" aria-pressed="${c.style===s[0]}"><b>${t(s[1])}</b><span>${t(s[2])}</span></button>`).join('')}</div></div>
+ <div class="card"><div class="row sp"><h3 style="margin:0">${t('How tight')}</h3><span class="mute">${t(['','Barely there','Soft','Snug','Tight','Squeeze!'][c.str])}</span></div>
+  <div class="lvl" style="margin-top:10px">${[1,2,3,4,5].map(n=>`<button data-str="${n}" aria-pressed="${c.str>=n}" aria-label="${t('Tightness {n}',{n})}"><svg viewBox="0 0 24 24">${HEART}</svg></button>`).join('')}</div>
+  <div class="row sp" style="margin-top:14px"><h3 style="margin:0">${t('How long')}</h3><b id="durV">${t('{n} sec',{n:c.dur})}</b></div>
+  <input type="range" id="dur" min="3" max="30" value="${c.dur}" style="width:100%;margin-top:6px;accent-color:var(--pink)" aria-label="${t('Hug length in seconds')}"></div>
+ <div class="card"><h3>${t('What it should feel like')}</h3><div class="chips">${FEELS.map(f=>`<button class="chip f" data-feel="${esc(f)}" aria-pressed="${c.feels.includes(f)}">${t(f)}</button>`).join('')}</div><div class="mute" style="margin-top:8px">${t('Pick up to 4.')}</div></div>
+ <div class="card"><h3>${t('Add a message')}</h3><textarea id="note" rows="3" maxlength="300" placeholder="${t('Something only {p} should read…',{p:P()})}">${esc(c.note)}</textarea></div>
+ <button class="btn w" id="sendC" style="background:var(--pink);height:52px" ${readOnly||busy?'disabled':''}>${ic('send','style="width:18px;height:18px"')} ${t('Send hug to {p}',{p:P()})}</button>
  </div>`;
 }
 function hugCard(h){
  const s=styleOf(h.style),mine=h.from===me;
- return `<button class="hc ${mine?'me':''}" data-hug="${esc(h.id)}"><b>${s[1]}</b>${+h.dur||0} sec · ${'♥'.repeat(Math.max(1,Math.min(5,+h.str||1)))}<div class="tags">${(h.feels||[]).map(esc).join(' · ')}</div><span class="open">${mine?(h.opened?'Opened ♥':'Sent'):(h.opened?'Replay':'Open hug')}</span></button>`;
+ return `<button class="hc ${mine?'me':''}" data-hug="${esc(h.id)}"><b>${s[1]}</b>${t('{n} sec',{n:+h.dur||0})} · ${'♥'.repeat(Math.max(1,Math.min(5,+h.str||1)))}<div class="tags">${(h.feels||[]).map(f=>esc(t(f))).join(' · ')}</div><span class="open">${t(mine?(h.opened?'Opened ♥':'Sent'):(h.opened?'Replay':'Open hug'))}</span></button>`;
 }
 function chatV(){
  const items=[...msgs.map(m=>({...m,k:'m'})),...hugs.map(h=>({...h,k:'h'}))].sort((a,b)=>a.ts-b.ts);
- return `<div class="top" style="padding-bottom:10px;border-bottom:1px solid var(--line)"><div class="row"><div class="av p" style="width:38px;height:38px;font-size:16px;margin:0">${P().slice(0,1)}</div><b>${P()}</b></div><button class="pill" id="toHug2">${ic('hug','style="width:16px;height:16px"')} Hug</button></div>
- <div class="chat" id="chat">${items.length?'':`<p class="mute" style="text-align:center;margin:auto">Say hi, or send your first hug.</p>`}${items.map(it=>it.k==='h'?hugCard(it):`<div class="b ${it.from===me?'me':''}">${it.hugId?`<span style="font-size:11px;opacity:.75">Re: ${esc(styleOf((hugs.find(h=>h.id===it.hugId)||{}).style)[1])}</span><br>`:''}${esc(it.text)}<small>${hm(it.ts)}</small></div>`).join('')}</div>
- <form class="composer" id="cform"><input type="text" id="cin" maxlength="500" placeholder="Message ${P()}" aria-label="Message" autocomplete="off" ${readOnly?'disabled':''}><button class="btn" aria-label="Send" ${readOnly?'disabled':''}>${ic('send','style="width:18px;height:18px"')}</button></form>`;
+ let out='',prev=null;
+ items.forEach((it,i)=>{
+  if(!prev||it.ts-prev.ts>15*60e3)out+=`<div class="ts">${new Date(it.ts).toLocaleString(LANG==='zh'?'zh-TW':'en',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>`;
+  if(it.k==='h')out+=hugCard(it);
+  else{const nx=items[i+1],tail=!nx||nx.k!=='m'||nx.from!==it.from||nx.ts-it.ts>15*60e3;
+   out+=`<div class="b ${it.from===me?'me':''} ${tail?'tail':''}" title="${hm(it.ts)}">${it.hugId?`<span class="re">${t('Re: {s}',{s:esc(styleOf((hugs.find(h=>h.id===it.hugId)||{}).style)[1])})}</span>`:''}${esc(it.text)}</div>`}
+  prev=it});
+ return `<div class="top" style="padding-bottom:10px;border-bottom:1px solid var(--line)"><div class="row"><div class="av p" style="width:38px;height:38px;font-size:16px;margin:0">${P().slice(0,1)}</div><b>${P()}</b></div><button class="pill" id="toHug2">${ic('hug','style="width:16px;height:16px"')} ${t('Hug')}</button></div>
+ <div class="chat" id="chat">${items.length?'':`<p class="mute" style="text-align:center;margin:auto">${t('Say hi, or send your first hug.')}</p>`}${out}</div>
+ <form class="composer" id="cform"><input type="text" id="cin" maxlength="500" placeholder="${t('Message {p}',{p:P()})}" aria-label="${t('Message')}" autocomplete="off" ${readOnly?'disabled':''}><button class="btn" aria-label="${t('Send')}" ${readOnly?'disabled':''}>${ic('send','style="width:18px;height:18px"')}</button></form>`;
 }
 function render(){
  if(!db){return}
@@ -390,7 +402,7 @@ function render(){
  else{
   const v={home,hug:compose,chat:chatV}[tab]||home;
   const unread=hugs.filter(h=>h.from!==me&&!h.opened).length;
-  app.innerHTML=v()+`<nav aria-label="Main" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['home','Home','home'],['hug','Hug','hug'],['chat','Chat','chat']].map(t=>`<button data-tab="${t[0]}" ${tab===t[0]?'aria-current="page"':''}>${ic(t[2])}${t[1]}${t[0]==='home'&&unread?`<span class="badge">${unread}</span>`:''}</button>`).join('')}</nav>`;
+  app.innerHTML=v()+`<nav aria-label="${t('Main')}" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['home','Home','home'],['hug','Hug','hug'],['chat','Chat','chat']].map(x=>`<button data-tab="${x[0]}" ${tab===x[0]?'aria-current="page"':''}>${ic(x[2])}${t(x[1])}${x[0]==='home'&&unread?`<span class="badge">${unread}</span>`:''}</button>`).join('')}</nav>`;
   const ch=$('chat');if(ch)ch.scrollTop=ch.scrollHeight;
  }
  if(keep&&$(keep.id)&&'value' in $(keep.id)){const e=$(keep.id);if(keep.v!=null)e.value=keep.v;e.focus()}
@@ -400,25 +412,25 @@ function bind(){
  const on=(id,f)=>{const e=$(id);e&&e.addEventListener('click',f)};
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
  on('create',createSpace);on('join',joinSpace);
- on('copyCode',async()=>{try{await navigator.clipboard.writeText(code);toast('Code copied')}catch(e){toast('Your code is '+code)}});
- on('leave',leave);on('tipX',()=>{L.tipDone=1;saveL();render()});
+ on('copyCode',async()=>{try{await navigator.clipboard.writeText(code);toast(t('Code copied'))}catch(e){toast(t('Your code is {c}',{c:code}))}});
+ on('leave',leave);on('lang',()=>setLang(LANG==='zh'?'en':'zh'));on('tipX',()=>{L.tipDone=1;saveL();render()});
  on('toHug',()=>{tab='hug';render()});on('toHug2',()=>{tab='hug';render()});
  on('quickHug',()=>{c.feels=['Cheer up','Safe'];tab='hug';render()});
  on('openPending',()=>{const h=[...hugs].sort((a,b)=>a.ts-b.ts).find(h=>h.from!==me&&!h.opened);h&&openHug(h)});
  app.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>setMood(b.dataset.mood));
  const hb=$('hugBtn');
  if(hb&&!readOnly){let t0=0,raf=0,iv=0;const ring=$('ringP'),txt=$('hugTxt');
-  const tick=()=>{const s=(Date.now()-t0)/1000;ring.style.strokeDashoffset=453-453*Math.min(s/15,1);txt.textContent=`Holding… ${s.toFixed(1)} sec`;raf=requestAnimationFrame(tick)};
+  const tick=()=>{const s=(Date.now()-t0)/1000;ring.style.strokeDashoffset=453-453*Math.min(s/15,1);txt.textContent=(LANG==='zh'?'按住中… ':'Holding… ')+t('{n} sec',{n:s.toFixed(1)});raf=requestAnimationFrame(tick)};
   const down=e=>{e.preventDefault();hb.setPointerCapture?.(e.pointerId);t0=Date.now();hb.classList.add('hold');vib(40);iv=setInterval(()=>vib(30),900);tick()};
   const up=()=>{if(!t0)return;cancelAnimationFrame(raf);clearInterval(iv);hb.classList.remove('hold');const s=(Date.now()-t0)/1000;t0=0;ring.style.strokeDashoffset=453;
-   if(s<0.8){txt.textContent='Hold a little longer';return}sendHug({style:'bear',str:3,dur:Math.min(30,Math.round(s)),feels:['Missing you'],note:''})};
+   if(s<0.8){txt.textContent=LANG==='zh'?'再按久一點':'Hold a little longer';return}sendHug({style:'bear',str:3,dur:Math.min(30,Math.round(s)),feels:['Missing you'],note:''})};
   hb.addEventListener('pointerdown',down);hb.addEventListener('pointerup',up);hb.addEventListener('pointercancel',up);
   hb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();sendHug({...c,note:''})}});
  }
  app.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{c.style=b.dataset.style;render()});
  app.querySelectorAll('[data-str]').forEach(b=>b.onclick=()=>{c.str=+b.dataset.str;vib(25*c.str);render()});
  app.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{const f=b.dataset.feel;c.feels=c.feels.includes(f)?c.feels.filter(x=>x!==f):[...c.feels,f].slice(-4);render()});
- const d=$('dur');if(d)d.oninput=()=>{c.dur=+d.value;$('durV').textContent=d.value+' sec'};
+ const d=$('dur');if(d)d.oninput=()=>{c.dur=+d.value;$('durV').textContent=t('{n} sec',{n:d.value})};
  const n=$('note');if(n)n.oninput=()=>{c.note=n.value};
  on('preview',()=>{curHug={...c,feels:[...c.feels],id:'',from:me,ts:Date.now(),_pv:true};showOver(true)});
  on('sendC',()=>sendHug({...c,feels:[...c.feels]}).then(ok=>{if(ok){c.note=''}}));
@@ -430,19 +442,19 @@ function bind(){
 function attach(cd){
  unsubs.forEach(u=>u());unsubs=[];hugsFirst=true;hugs=[];msgs=[];
  code=cd;L.code=cd;saveL();
- let t=setTimeout(()=>{stale=true;render()},10000);
+ let stT=setTimeout(()=>{stale=true;render()},10000);
  unsubs.push(db.doc('couples/'+cd).onSnapshot(s=>{
-  if(!s.metadata.fromCache){clearTimeout(t);stale=false}
+  if(!s.metadata.fromCache){clearTimeout(stT);stale=false}
   if(!s.exists){if(!s.metadata.fromCache){couple=null;L.code='';saveL();code=''}render();return}
   const was=(couple?.members||[]).length;couple=s.data();
-  if(was===1&&(couple.members||[]).length===2){toast(`${P()} joined. You're connected!`);vib([80,60,160]);burst(60)}
+  if(was===1&&(couple.members||[]).length===2){toast(t("{p} joined. You're connected!",{p:P()}));vib([80,60,160]);burst(60)}
   if(!overOpen())render();
- },e=>{clearTimeout(t);if(e?.code==='permission-denied'){leave();toast("This phone isn't in that space any more")}else fail(e,'load your space')}));
+ },e=>{clearTimeout(stT);if(e?.code==='permission-denied'){leave();toast(t("This phone isn't in that space any more"))}else fail(e,'load your space')}));
  unsubs.push(db.collection(`couples/${cd}/hugs`).orderBy('ts','desc').limit(200).onSnapshot(s=>{
   hugs=s.docs.map(d=>({...d.data(),id:d.id}));
   if(!hugsFirst&&!s.metadata.fromCache){for(const ch of s.docChanges()){const h={...ch.doc.data(),id:ch.doc.id};
-   if(ch.type==='added'&&h.from!==me&&!h.opened){vib([60,40,60,40,200]);toast(`${P()} sent you a hug ♥`);burst(20)}
-   if(ch.type==='modified'&&h.from===me&&h.opened&&!ch.doc.metadata.hasPendingWrites)toast(`${P()} opened your hug`);}}
+   if(ch.type==='added'&&h.from!==me&&!h.opened){vib([60,40,60,40,200]);toast(t('{p} sent you a hug ♥',{p:P()}));burst(20)}
+   if(ch.type==='modified'&&h.from===me&&h.opened&&!ch.doc.metadata.hasPendingWrites)toast(t('{p} opened your hug',{p:P()}));}}
   if(!s.metadata.fromCache)hugsFirst=false;
   if(!overOpen())render();
  },e=>fail(e,'load hugs')));
@@ -455,7 +467,7 @@ function attach(cd){
 const newCode=()=>String(Math.floor(100000+Math.random()*900000));
 const keepSetup=()=>{if(!$('fName'))return;L.name=$('fName').value.trim();L.pname=$('fP').value.trim();L.city=$('fCity').value;saveL()};
 async function createSpace(){
- keepSetup();const name=L.name;if(!name){toast('Add your name first');$('fName').focus();return}
+ keepSetup();const name=L.name;if(!name){toast(t('Add your name first'));$('fName').focus();return}
  if(busy)return;busy=true;
  try{let cd=L.pending;for(let i=0;i<6;i++){const s=await db.doc('couples/'+cd).get();if(!s.exists)break;cd=newCode()}
   await db.doc('couples/'+cd).set({members:[me],names:{[me]:name},hint:{partner:L.pname||'',city:L.city||''},moods:{},created:Date.now()});
@@ -465,22 +477,22 @@ async function createSpace(){
 }
 async function joinSpace(){
  keepSetup();const name=L.name,cd=$('fCode').value.replace(/\D/g,'');
- if(!name){toast('Add your name first');$('fName').focus();return}
- if(cd.length!==6){toast('The code has 6 digits');$('fCode').focus();return}
+ if(!name){toast(t('Add your name first'));$('fName').focus();return}
+ if(cd.length!==6){toast(t('The code has 6 digits'));$('fCode').focus();return}
  try{const s=await db.doc('couples/'+cd).get();
-  if(!s.exists){toast('That code isn\'t open yet. Ask your partner to tap Connect first, then try again.');return}
+  if(!s.exists){toast(t("That code isn't open yet. Ask your partner to tap Connect first, then try again."));return}
   const d=s.data(),m=d.members||[];
-  if(!m.includes(me)){if(m.length>=2){toast('That space already has two people');return}
+  if(!m.includes(me)){if(m.length>=2){toast(t('That space already has two people'));return}
    await db.doc('couples/'+cd).update({members:[...m,me],['names.'+me]:name})}
   attach(cd);burst(60);
- }catch(e){if(e?.code==='permission-denied')toast('That space already has two people');else fail(e,'join')}
+ }catch(e){if(e?.code==='permission-denied')toast(t('That space already has two people'));else fail(e,'join')}
 }
 function leave(){unsubs.forEach(u=>u());unsubs=[];couple=null;code='';L.code='';saveL();hugs=[];msgs=[];tab='home';render()}
-async function setMood(k){try{await db.doc('couples/'+code).update({['moods.'+me]:{mood:k,ts:Date.now()}});toast(`${P()} can see you're ${moodName(k).toLowerCase()}`)}catch(e){fail(e,'save your mood')}}
+async function setMood(k){try{await db.doc('couples/'+code).update({['moods.'+me]:{mood:k,ts:Date.now()}});toast(t("{p} can see you're {m}",{p:P(),m:moodName(k).toLowerCase()}))}catch(e){fail(e,'save your mood')}}
 async function sendHug(h){
  if(busy||readOnly)return false;busy=true;
  try{await db.collection(`couples/${code}/hugs`).add({from:me,style:h.style,str:h.str,dur:h.dur,feels:h.feels.slice(0,4),note:String(h.note||'').slice(0,300),ts:Date.now(),opened:false});
-  vib([80,60,160]);burst(18+h.str*6);toast(`${styleOf(h.style)[1]} sent to ${P()}`);tab='chat';render();return true}
+  vib([80,60,160]);burst(18+h.str*6);toast(t('{s} sent to {p}',{s:styleOf(h.style)[1],p:P()}));tab='chat';render();return true}
  catch(e){fail(e,'send the hug');return false}finally{busy=false}
 }
 async function sendMsg(text,hugId){
@@ -490,7 +502,7 @@ async function sendMsg(text,hugId){
 
 /* ---------- open a hug ---------- */
 const overOpen=()=>$('over').classList.contains('show');
-function openHug(h){curHug=h;const o=$('over');o.classList.remove('opened');$('envT').textContent=`${(couple.names||{})[h.from]||'Your partner'} sent you a hug`;o.classList.add('show');if(h.opened)reveal();else $('openBtn').focus()}
+function openHug(h){curHug=h;const o=$('over');o.classList.remove('opened');$('envT').textContent=t('{p} sent you a hug',{p:(couple.names||{})[h.from]||t('Your partner')});o.classList.add('show');if(h.opened)reveal();else $('openBtn').focus()}
 function showOver(){$('over').classList.add('show');reveal()}
 function reveal(){
  const h=curHug,o=$('over'),s=styleOf(h.style),mine=h.from===me,tight=Math.max(1,Math.min(5,+h.str||3));
@@ -498,27 +510,27 @@ function reveal(){
  if(!mine&&!h.opened&&h.id){db.doc(`couples/${code}/hugs/${h.id}`).update({opened:true,openedAt:Date.now()}).catch(e=>fail(e,'mark it opened'))}
  $('reveal').innerHTML=`<div class="hugcard">
   <svg class="embrace" viewBox="0 0 120 120" aria-hidden="true" style="--sq:${(1-tight*.03).toFixed(2)};--br:${h.style==='gentle'?'4.5s':h.style==='heart'?'0.9s':'2.6s'}"><g class="arm"><path d="M60 100 C40 88 24 74 24 56 C24 42 34 34 45 34 C53 34 57 39 60 46" fill="none" style="stroke:var(--pink)" stroke-width="10" stroke-linecap="round"/><path d="M60 100 C80 88 96 74 96 56 C96 42 86 34 75 34 C67 34 62 39 57 49" fill="none" style="stroke:#B8BEDA" stroke-width="10" stroke-linecap="round"/></g></svg>
-  <div class="mute" style="color:#5B6678">${h._pv?`Preview · how ${P()} will see it`:mine?'You sent':nameOf(h.from)+' sent you'}</div>
+  <div class="mute" style="color:#5B6678">${h._pv?t('Preview · how {p} will see it',{p:P()}):mine?t('You sent'):t('{p} sent you',{p:nameOf(h.from)})}</div>
   <div class="kind">${s[1]}</div>
-  <div class="meta">${+h.dur||0} seconds · ${s[2].toLowerCase()}</div>
+  <div class="meta">${t('{n} seconds · {d}',{n:+h.dur||0,d:s[2].toLowerCase()})}</div>
   <div class="str">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" style="opacity:${i<tight?1:.25}">${HEART}</svg>`).join('')}</div>
-  ${(h.feels||[]).length?`<div class="fe">${h.feels.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}
+  ${(h.feels||[]).length?`<div class="fe">${h.feels.map(f=>`<span>${esc(t(f))}</span>`).join('')}</div>`:''}
   ${h.note?`<q>${esc(h.note)}</q>`:''}
  </div>
- ${h._pv?`<button class="btn w" style="background:#fff;color:var(--pinkd)" id="pvSend">Looks good, send it</button>`:`
- <div class="quick">${(mine||readOnly?[]:['♥ Hug back','Needed that','Miss you more','Again please']).map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ ${h._pv?`<button class="btn w" style="background:#fff;color:var(--pinkd)" id="pvSend">${t('Looks good, send it')}</button>`:`
+ <div class="quick">${(mine||readOnly?[]:['♥ Hug back','Needed that','Miss you more','Again please']).map(q=>`<button data-q="${esc(q)}">${esc(t(q))}</button>`).join('')}</div>
  <div class="thread" id="thread"></div>`}`;
  o.querySelector('.composer')?.remove();
- if(!h._pv&&!readOnly){o.insertAdjacentHTML('beforeend',`<form class="composer" id="oform"><input type="text" id="oin" maxlength="500" placeholder="Reply to this hug…" aria-label="Reply to this hug" autocomplete="off"><button class="btn" aria-label="Send">${ic('send','style="width:18px;height:18px"')}</button></form>`);
+ if(!h._pv&&!readOnly){o.insertAdjacentHTML('beforeend',`<form class="composer" id="oform"><input type="text" id="oin" maxlength="500" placeholder="${t('Reply to this hug…')}" aria-label="${t('Reply to this hug')}" autocomplete="off"><button class="btn" aria-label="Send">${ic('send','style="width:18px;height:18px"')}</button></form>`);
   $('oform').onsubmit=e=>{e.preventDefault();const v=$('oin').value.trim();if(!v)return;$('oin').value='';sendMsg(v,h.id)}}
  drawThread();
- $('reveal').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q.startsWith('♥')){closeOver();sendHug({style:h.style,str:tight,dur:+h.dur||8,feels:['Love you'],note:''})}else sendMsg(q,h.id)});
+ $('reveal').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;if(q.startsWith('♥')){closeOver();sendHug({style:h.style,str:tight,dur:+h.dur||8,feels:['Love you'],note:''})}else sendMsg(t(q),h.id)});
  const pv=$('pvSend');if(pv)pv.onclick=()=>{closeOver();sendHug({...c,feels:[...c.feels]}).then(ok=>{if(ok)c.note=''})};
  vib(h.style==='heart'?[120,500,120,500,120,500]:[70*tight,120,130*tight,120,600]);
  burst(24+tight*10);
 }
 function drawThread(){const t=$('thread');if(!t||!curHug)return;
- t.innerHTML=msgs.filter(m=>m.hugId===curHug.id).map(m=>`<div class="b ${m.from===me?'me':''}">${esc(m.text)}<small>${hm(m.ts)}</small></div>`).join('');
+ const th=msgs.filter(m=>m.hugId===curHug.id);t.innerHTML=th.map((m,i)=>`<div class="b ${m.from===me?'me':''} ${!th[i+1]||th[i+1].from!==m.from?'tail':''}" title="${hm(m.ts)}">${esc(m.text)}</div>`).join('');
  $('reveal').scrollTop=1e6}
 function closeOver(){$('over').classList.remove('show','opened');$('over').querySelector('.composer')?.remove();curHug=null;render()}
 $('openBtn').onclick=reveal;$('overX').onclick=closeOver;
@@ -534,7 +546,7 @@ function burst(n){
 /* ---------- boot ---------- */
 (async()=>{
  const cfg=window.HUGMATE_FIREBASE;
- if(!window.firebase||!cfg||!cfg.apiKey||/PASTE/.test(cfg.apiKey)){app.innerHTML=`<div class="center" style="text-align:center">${LOGOBG.replace('<svg','<svg style="margin:0 auto"')}<h2>Almost ready</h2><p class="mute" style="font-size:15px">This site still needs its Firebase settings. Paste them into <b>firebase-config.js</b>.</p></div>`;return}
+ if(!window.firebase||!cfg||!cfg.apiKey||/PASTE/.test(cfg.apiKey)){app.innerHTML=`<div class="center" style="text-align:center">${LOGOBG.replace('<svg','<svg style="margin:0 auto"')}<h2>${t('Almost ready')}</h2><p class="mute" style="font-size:15px">This site still needs its Firebase settings. Paste them into <b>firebase-config.js</b>.</p></div>`;return}
  try{
   firebase.initializeApp(cfg);
   if(window.HUGMATE_EMULATOR){firebase.auth().useEmulator('http://127.0.0.1:9099',{disableWarnings:true});firebase.firestore().useEmulator('127.0.0.1',8080)}
@@ -542,7 +554,8 @@ function burst(n){
   await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
   const u=firebase.auth().currentUser||await new Promise(r=>{const off=firebase.auth().onAuthStateChanged(x=>{off();r(x)})});
   me=(u||(await firebase.auth().signInAnonymously()).user).uid;
- }catch(e){console.warn(e);app.innerHTML=`<div class="center" style="text-align:center"><h2>Can't connect</h2><p class="mute" style="font-size:15px">Check your internet, then reopen HUGMATE.</p><button class="btn" onclick="location.reload()">Try again</button></div>`;return}
+ }catch(e){console.warn(e);app.innerHTML=`<div class="center" style="text-align:center"><h2>${t("Can't connect")}</h2><p class="mute" style="font-size:15px">${t('Check your internet, then reopen HUGMATE.')}</p><button class="btn" onclick="location.reload()">${t('Try again')}</button></div>`;return}
+ $('openTxt').textContent=t('Tap the heart to open it');$('overX').setAttribute('aria-label',t('Close'));$('openBtn').setAttribute('aria-label',t('Open the hug'));
  if(code)attach(code);
  render();
 })();
