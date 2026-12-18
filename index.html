@@ -13,6 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HUGMATE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('hugmate-beta-v1')||'{}').theme==='dark'?'dark':'light';if(document.documentElement.dataset.theme==='dark')document.querySelector('meta[name=theme-color]').content='#121826'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <style>
 
 :root{color-scheme:light dark;
@@ -178,6 +179,18 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @keyframes sp{to{transform:rotate(360deg)}}
 /* Abbie's palette from the design canvas */
 .ch{margin:0;font-size:15px;font-weight:700}
+.beta{font-size:10px;letter-spacing:1px;padding:2px 6px;border-radius:6px;background:var(--soft);color:var(--blue);vertical-align:middle}
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.clocks>button{background:var(--bg);border-radius:14px;padding:10px 12px;text-align:center;width:100%}
+.clockedit{background:var(--bg);border-radius:14px;padding:12px;margin-top:8px}
+.clocks b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.clocks span{font-size:12px;color:var(--mute)}
+.meet{display:flex;align-items:center;gap:12px}
+.meet .big{font-size:34px;font-weight:800;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.meet .btn{height:36px;padding:0 14px;font-size:13px;margin-left:auto;flex:none}
+.qa .qq{font-size:17px;font-weight:700;line-height:1.35;margin:2px 0 10px}
+.qa .ans{margin-top:8px}
+.qa .ans b{margin-bottom:2px}
 .pcode{background:#F3F5F9;color:#5B76A0;padding:10px}
 .scr input[type=text],.scr select{height:46px;padding:0 14px;border-color:#E3E9F2}
 .b{background:#B8BEDA;color:#5B6678}
@@ -208,6 +221,32 @@ nav button[aria-current=page]{color:#B9ADA0}
 .thread .b.me{background:#fff;color:#5B6678}
 .over .composer{background:#CDCED3}
 .over .composer .btn{background:#fff;color:var(--pink)}
+:root{--brandInk:#5B76A0}
+/* dark mode (only when chosen in the app, never from the phone setting) */
+:root[data-theme=dark]{--bg:#121826;--card:#1C2436;--ink:#E8ECF4;--mute:#A3AEC2;--line:#2C3650;--soft:#242E44;--soft2:#2C3852;--pinkl:#3A2A33;--desk:#0E131D;--brandInk:#A9BCDD}
+:root[data-theme=dark] .brand{color:var(--brandInk)}
+:root[data-theme=dark] .b{background:#3E4766;color:#EEF1F7}
+:root[data-theme=dark] .b.me{background:#2A3245;color:#EEF1F7}
+:root[data-theme=dark] #cform .btn{background:#2A3245}
+:root[data-theme=dark] .btn.ghost,:root[data-theme=dark] .quick button{background:#4A5478;color:#fff}
+:root[data-theme=dark] #sendC{background:#4A5478!important}
+:root[data-theme=dark] .alert{color:#F3C9D2}
+:root[data-theme=dark] .banner{background:#3A3220;color:#F3D9A0}
+:root[data-theme=dark] .pcode{background:#242E44;color:var(--brandInk)}
+:root[data-theme=dark] .scr input[type=text],:root[data-theme=dark] .scr select{border-color:var(--line)}
+:root[data-theme=dark] .card{box-shadow:none}
+:root[data-theme=dark] .over{background:radial-gradient(circle at 50% 30%,#3D2C36,#1C2234 45%,#121826);color:#C9D2E3}
+:root[data-theme=dark] .over.opened{background:#121826}
+:root[data-theme=dark] .over h2,:root[data-theme=dark] .over .env p{color:#A9BCDD}
+:root[data-theme=dark] .over .x{background:rgba(255,255,255,.1);color:#C9D2E3}
+:root[data-theme=dark] .hugcard{background:#1C2436;color:#E8ECF4}
+:root[data-theme=dark] .hugcard .kind,:root[data-theme=dark] .hugcard .meta{color:#A3AEC2}
+:root[data-theme=dark] .thread .b{background:#3E4766;color:#EEF1F7}
+:root[data-theme=dark] .thread .b.me{background:#2A3245;color:#EEF1F7}
+:root[data-theme=dark] .over .composer{background:#1C2436}
+:root[data-theme=dark] .over .composer input{background:#242E44;color:#E8ECF4}
+:root[data-theme=dark] .over .composer .btn{background:#2A3245}
+.pill.th{margin-right:6px;padding:0;width:34px;justify-content:center}.pill.th svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -252,7 +291,7 @@ const HEART='<path d="M12 21s-8-5-8-11.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.
 const ICON={home:'<path d="M3 11l9-7 9 7v9H3z"/>',hug:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',send:'<path d="M4 12l16-8-6 16-2-7z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const LOGO='<svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82 C30 68 15 54 15 38 C15 26 24 18 34 18 C42 18 47 23 50 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M50 82 C70 68 85 54 85 38 C85 26 76 18 66 18 C58 18 52 23 45 33" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="9" stroke-linecap="round"/></svg>';
 const LOGOBG='<svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#5B76A0"/><path d="M50 82 C30 68 15 54 15 38 C15 26 24 18 34 18 C42 18 47 23 50 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M50 82 C70 68 85 54 85 38 C85 26 76 18 66 18 C58 18 52 23 45 33" fill="none" stroke="#BFD4FB" stroke-width="9" stroke-linecap="round"/></svg>';
-const LKEY='hugmate-live-v1';
+const LKEY='hugmate-beta-v1';const COL='betaCouples';
 const ZH=window.HUGMATE_ZH||{},EN=window.HUGMATE_EN||{};
 const $=id=>document.getElementById(id);
 const app=$('app');
@@ -266,24 +305,42 @@ let toastT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('s
 let L={};try{L=JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){}
 let LANG=L.lang||(/^zh/i.test(navigator.language||'')?'zh':'en');document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
 const t=(k,v={})=>{const D=LANG==='zh'?ZH:EN;return String(D[k]!=null&&D[k]!==''?D[k]:k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'')};
-const langBtn=()=>`<button class="pill" id="lang" aria-label="${t('Language')}">${LANG==='zh'?'EN':'中文'}</button>`;
+const themeBtn=()=>`<button class="pill th" id="theme" aria-label="${t(document.documentElement.dataset.theme==='dark'?'Switch to normal mode':'Switch to dark mode')}">${document.documentElement.dataset.theme==='dark'?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'}</button>`;
+const setTheme=th=>{document.documentElement.dataset.theme=th;L.theme=th;saveL();document.querySelector('meta[name=theme-color]')?.setAttribute('content',th==='dark'?'#121826':'#5B76A0');render()};
+const langBtn=()=>themeBtn()+`<button class="pill" id="lang" aria-label="${t('Language')}">${LANG==='zh'?'EN':'中文'}</button>`;
 const setLang=l=>{LANG=l;L.lang=l;saveL();document.documentElement.lang=l==='zh'?'zh-Hant':'en';const e=$('openTxt');if(e)e.textContent=t('Tap the heart to open it');render()};
 const saveL=()=>{try{localStorage.setItem(LKEY,JSON.stringify(L))}catch(e){}};
 
 /* state */
 let db=null,me=null,code=L.code||'',couple=null,hugs=[],msgs=[],tab='home',busy=false,readOnly=false,stale=false;
 let c={style:'bear',str:3,dur:8,feels:['Missing you'],note:''};
-let unsubs=[],hugsFirst=true,curHug=null;
+let unsubs=[],hugsFirst=true,curHug=null,qaFirst=true;
 const other=()=>couple?(couple.members||[]).find(m=>m!==me):null;
 const nameOf=id=>esc((couple?.names||{})[id]||(id===me?t('You'):(couple?.hint?.partner||t('Your partner'))));
 const P=()=>nameOf(other());
 
-const fail=(e,what)=>{console.warn(what,e);const w=t(what);if(e?.code==='permission-denied')toast(t("Couldn't {w}: this phone isn't part of that space",{w}));else if(e?.code==='resource-exhausted')toast(t("Today's free limit is used up. Try again tomorrow."));else if(e?.code==='unavailable')toast(t("You're offline. Try again in a moment."));else toast(t("Couldn't {w}. Try again.",{w}))};
+const fail=(e,what)=>{console.warn(what,e);const w=t(what);if(e?.code==='permission-denied')toast(what==='create your space'||what==='join'?t("The test version isn't switched on yet. Ask whoever runs HUGMATE to publish the new Firebase rules."):t("Couldn't {w}: this phone isn't part of that space",{w}));else if(e?.code==='resource-exhausted')toast(t("Today's free limit is used up. Try again tomorrow."));else if(e?.code==='unavailable')toast(t("You're offline. Try again in a moment."));else toast(t("Couldn't {w}. Try again.",{w}))};
 
 /* ---------- screens ---------- */
 const CITIES=[['','Not set'],['Asia/Taipei','Taipei'],['Asia/Tokyo','Tokyo'],['Asia/Seoul','Seoul'],['Asia/Singapore','Singapore'],['Asia/Hong_Kong','Hong Kong'],['Europe/London','London'],['Europe/Paris','Paris'],['Europe/Berlin','Berlin'],['America/New_York','New York'],['America/Los_Angeles','Los Angeles'],['America/Toronto','Toronto'],['Australia/Sydney','Sydney'],['Australia/Melbourne','Melbourne']];
 const fmtCode=c=>String(c).replace(/^(\d{3})(\d{3})$/,'$1 $2');
 const pCity=()=>CITIES.find(x=>x[0]===couple?.hint?.city&&x[0]);
+const MYTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})();
+const joinerOf=()=>(couple?.members||[])[1];
+/* fixed pairing: a personal login code turns this phone's anonymous account into one you can open anywhere */
+const LC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const newLogin=()=>{const r=crypto.getRandomValues(new Uint32Array(12));return [...r].map(x=>LC[x%LC.length]).join('')};
+const cleanLogin=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const fmtLogin=v=>cleanLogin(v).replace(/(.{4})(?=.)/g,'$1-');
+const loginMail=v=>'hm'+cleanLogin(v).slice(0,5).toLowerCase()+'@login.hugmate.app';
+let loginErr='';
+const tzOf=id=>(couple?.tz||{})[id]||(id&&id===joinerOf()&&couple?.hint?.city)||(id===me?MYTZ:'')||'';
+const cityName=tz=>{const c=CITIES.find(x=>x[0]===tz&&x[0]);return c?t(c[1]):String(tz).split('/').pop().replace(/_/g,' ')};
+const dayKey=(tz,d=new Date())=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:tz||undefined,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return new Intl.DateTimeFormat('en-CA').format(d)}};
+const QUESTIONS=["What's one small thing that made you smile today?","What's your favorite memory of us?","If we could teleport anywhere tonight, where would we go?","What song reminds you of me?","What do you want to do together next time we meet?","What was the best thing you ate this week?","What's one thing you're proud of lately?","When did you miss me the most today?","What's a habit of mine you secretly love?","Describe your perfect lazy day together.","Is anything worrying you right now?","What's the first thing you noticed about me?","Which movie should we watch together next?","What's a dream you haven't told many people?","What makes you feel most loved?","What's the weather like where you are, and how does it make you feel?","If you could send me one thing right now, what would it be?","What's a place in your city you want to show me?","What's something new you learned this week?","What do you like most about our long-distance days?","What would you cook for me?","What's one word that describes us?","How can I support you this week?","What was the best part of your day?","Where do you see us in five years?","What small gift would make your day?","What's your favorite photo of us, and why?","What do you want to hear from me today?","What's something funny that happened recently?","What are you grateful for today?"];
+const qDay=()=>dayKey(tzOf((couple?.members||[])[0]));
+const qText=k=>{const n=Math.round((Date.parse(k+'T00:00:00Z')-Date.parse('2026-01-01T00:00:00Z'))/864e5);return QUESTIONS[((n%QUESTIONS.length)+QUESTIONS.length)%QUESTIONS.length]};
+let qa={},meetEdit=false,clockIv=0,clockEdit=null;
 const pTime=tz=>{const d=new Date();const t=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(d);const h=+new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',hour12:false}).format(d);return{t,sleep:h<7||h>=23}};
 const inp='class="pin"';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -297,7 +354,7 @@ function setup(){
  if(!L.pending){L.pending=newCode();saveL()}
  return `<div class="scr" style="padding-top:40px">
  <div style="display:flex;justify-content:flex-end;margin:-24px 0 4px">${langBtn()}</div>
- <div class="hero" style="padding:0 0 6px"><div class="brand" style="font-size:26px;color:#5B76A0">HUGMATE</div><p style="margin:0;font-size:15px;color:#5B6678">${t('A special hug from the special person...')}</p></div>
+ <div class="hero" style="padding:0 0 6px"><div class="brand" style="font-size:26px;color:var(--brandInk)">HUGMATE</div><p style="margin:0;font-size:15px;color:var(--mute)">${t('A special hug from the special person...')}</p></div>
  ${installTip()}
  <div class="card" style="display:flex;flex-direction:column;gap:12px">
   <h2 class="ch">${t("About you two")}</h2>
@@ -307,7 +364,7 @@ function setup(){
  </div>
  <div class="card" style="display:flex;flex-direction:column;gap:10px">
   <h2 class="ch">${t("Invite your partner")}</h2>
-  <p style="margin:0;font-size:13px;color:#5B6678">${t('Tap <b>Connect</b> first, then send them this code. It only works after you tap Connect.')}</p>
+  <p style="margin:0;font-size:13px;color:var(--mute)">${t('Tap <b>Connect</b> first, then send them this code. It only works after you tap Connect.')}</p>
   <div class="code pcode" aria-label="${t('Your code')}">${fmtCode(L.pending)}</div>
   <button class="btn w" id="create" style="background:#B8BEDA">${t('Connect')}</button>
  </div>
@@ -315,7 +372,16 @@ function setup(){
   <h2 class="ch">${t("Got a code from your partner?")}</h2>
   <label class="f">${t('6-digit code')}<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="${t('e.g. 482 913')}" autocomplete="off"></label>
   <button class="btn ghost w" id="join">${t('Join with this code')}</button>
- </div></div>`;
+ </div>
+ ${loginIn()}</div>`;
+}
+function loginIn(){
+ return `<div class="card" style="display:flex;flex-direction:column;gap:10px">
+  <h2 class="ch">${t('Already paired?')}</h2>
+  <p style="margin:0;font-size:13px;color:var(--mute)">${t('Type your login code to get back to your partner, with all your hugs and messages.')}</p>
+  <label class="f">${t('Login code')}<input type="text" id="fLogin" maxlength="16" placeholder="ABCD-EFGH-JKMN" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <button class="btn ghost w" id="loginBtn">${t('Log in with my code')}</button>
+ </div>`;
 }
 function waiting(){
  return `<div class="center" style="text-align:center">
@@ -330,6 +396,7 @@ function waiting(){
   <label class="f">${t('6-digit code')}<input type="text" id="fCode" inputmode="numeric" maxlength="7" placeholder="${t('e.g. 482 913')}" autocomplete="off"></label>
   <button class="btn ghost w" id="join">${t('Join with this code')}</button>
  </div>
+ <div style="width:100%;text-align:left">${loginIn()}</div>
  <button class="btn ghost w" id="leave" style="color:#fff">${t('Use a different code')}</button>
  </div>`;
 }
@@ -347,7 +414,7 @@ function home(){
    <div>${ic('hug','style="width:28px;height:28px;fill:var(--pink);stroke:var(--pink)"')}</div>
    <div><div class="av p">${P().slice(0,1)}</div><b>${P()}</b><br><span class="mood ${low?'low':''}">${moodName(pm)}</span></div>
   </div>
-  ${pCity()&&couple.members[0]===me?(()=>{const tm=pTime(pCity()[0]);return `<div class="row sp" style="margin-top:12px;background:var(--bg);border-radius:14px;padding:9px 12px;font-size:14px"><span>${t(pCity()[1])} · ${tm.t}</span><span class="mute">${tm.sleep?t('Probably asleep'):t('Awake')}</span></div>`})():''}
+  ${clocks()}
   <div class="stats"><div><b>${hugs.filter(h=>h.from===me).length}</b><span>${t('hugs sent')}</span></div><div><b>${hugs.filter(h=>h.from!==me).length}</b><span>${t('hugs received')}</span></div><div><b>${msgs.length}</b><span>${t('messages')}</span></div></div>
  </div>
  ${low?`<div class="alert"><span style="flex:1">${t('{p} is feeling <b>{m}</b>. Send a hug?',{p:P(),m:esc(moodName(pm).toLowerCase())})}</span><button class="btn" id="quickHug">${t('Hug')}</button></div>`:''}
@@ -360,11 +427,47 @@ function home(){
   <div class="hugtxt" id="hugTxt">${t('Quick hug for {p}',{p:P()})}</div>
   <button class="btn ghost" id="toHug">${ic('hug','style="width:18px;height:18px"')} ${t('Compose a hug')}</button>
  </div>
+ ${meetCard()}
+ ${qaCard()}
  <div class="card"><h3>${t('How are you feeling?')}</h3>
   <div class="chips">${MOODS.map(m=>`<button class="chip" data-mood="${m[1]}" aria-pressed="${mm===m[1]}">${t(m[0])}</button>`).join('')}</div>
   <div class="mute" style="margin-top:8px">${t('{p} sees this right away.',{p:P()})}</div></div>
+ ${loginCard()}
  <button class="btn ghost w" id="leave" style="color:var(--mute);background:transparent">${t('Leave this space on this phone')}</button>
  </div>`;
+}
+function loginCard(){
+ const u=firebase.auth().currentUser,linked=u&&!u.isAnonymous;
+ if(linked)return `<div class="card"><h3>${t('Your login code')}</h3>
+  <p class="mute" style="margin:0 0 8px;font-size:13px">${t('You and {p} stay paired. On a new phone, or in the home-screen app, tap <b>Log in with my code</b> and type this. Keep it to yourself.',{p:P()})}</p>
+  ${L.login?`<div class="code" style="font-size:22px;letter-spacing:2px">${esc(fmtLogin(L.login))}</div><button class="btn ghost w" id="copyLogin" style="margin-top:8px">${t('Copy login code')}</button>`:`<p style="margin:0;font-size:14px">${t('This phone is logged in with your code.')}</p>`}</div>`;
+ return `<div class="card"><h3>${t('Stay paired for good')}</h3>
+  <p class="mute" style="margin:0 0 8px;font-size:13px">${loginErr||t('Make a login code so you can open HUGMATE on any phone and land right back with {p}.',{p:P()})}</p>
+  <button class="btn w" id="makeLogin">${t('Make my login code')}</button></div>`;
+}
+function clocks(){
+ const a=tzOf(me),b=tzOf(other());
+ const cell=(id,tz)=>{const tm=tz?pTime(tz):null;return `<button data-clock="${esc(id)}" aria-label="${t('Change city')}"><b>${tm?tm.t:'--:--'}</b><span>${nameOf(id)}${tz?' · '+esc(cityName(tz)):''}${tm&&id!==me&&tm.sleep?' · '+t('Probably asleep'):''}</span></button>`};
+ const ed=clockEdit&&(couple.members||[]).includes(clockEdit)?clockEdit:null,cur=ed?tzOf(ed):'';
+ const opts=[...CITIES.filter(c=>c[0])];if(cur&&!opts.some(c=>c[0]===cur))opts.unshift([cur,cityName(cur)]);
+ const editor=ed?`<div class="clockedit"><label class="f">${ed===me?t('Where do you live?'):t('Where does {p} live?',{p:nameOf(ed)})}<select id="clockSel">${ed===me&&MYTZ?`<option value="${esc(MYTZ)}">${t("This phone's time zone")} (${esc(cityName(MYTZ))})</option>`:''}${opts.map(c=>`<option value="${esc(c[0])}" ${c[0]===cur?'selected':''}>${esc(t(c[1]))}</option>`).join('')}</select></label><div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="clockSave" style="flex:1;height:40px">${t('Save')}</button><button class="btn ghost" id="clockCancel" style="height:40px">${t('Cancel')}</button></div></div>`:`<div class="mute" style="text-align:center;margin-top:6px;font-size:12px">${t('Tap a clock to change the city')}</div>`;
+ return `<div id="clocks"><div class="clocks">${cell(me,a)}${cell(other(),b)}</div>${editor}</div>`;
+}
+function meetCard(){
+ const m=couple.meet||'';
+ if(meetEdit||!m)return `<div class="card"><h3>${t('When will you meet next?')}</h3><div class="row" style="gap:8px"><input type="date" id="meetD" value="${esc(m)}" min="${dayKey(MYTZ)}" style="flex:1"><button class="btn" id="meetSave" style="height:44px;flex:none">${t('Save')}</button></div>${m?`<button class="btn ghost w" id="meetClear" style="margin-top:8px;height:38px;font-size:13px;color:var(--mute);background:transparent">${t('Clear')}</button>`:''}</div>`;
+ const today=dayKey(MYTZ),n=Math.round((Date.parse(m+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/864e5);
+ if(n<0)return `<div class="card"><h3>${t('When will you meet next?')}</h3><button class="btn w" id="meetEdit">${t('Set a date')}</button></div>`;
+ const d=new Date(m+'T00:00:00').toLocaleDateString(LANG==='zh'?'zh-TW':'en',{month:'short',day:'numeric',weekday:'short'});
+ return `<div class="card meet"><div class="big">${n===0?'♥':n}</div><div><b>${n===0?t('Today is the day! ♥'):n===1?t('1 day to go'):t('{n} days to go',{n})}</b><br><span class="mute">${t('Next time we meet')} · ${esc(d)}</span></div><button class="btn ghost" id="meetEdit">${t('Change')}</button></div>`;
+}
+function qaCard(){
+ const k=qDay(),doc=qa[k]||{},ans=doc.answers||{},mine=ans[me],theirs=ans[other()];
+ const q=t(qText(k));
+ let body;
+ if(!mine)body=`${theirs?`<div class="mute" style="margin-bottom:8px">${t('{p} answered. Answer to see what they said.',{p:P()})}</div>`:''}<textarea id="qaIn" rows="2" maxlength="300" placeholder="${t('Your answer…')}"></textarea><button class="btn w" id="qaSend" style="margin-top:8px">${t('Answer')}</button>`;
+ else body=`<div class="ans"><b>${t('You')}</b>${esc(mine.text)}</div>${theirs?`<div class="ans"><b>${P()}</b>${esc(theirs.text)}</div>`:`<div class="mute" style="margin-top:8px">${t("Waiting for {p} to answer. You'll both see the answers then.",{p:P()})}</div>`}`;
+ return `<div class="card qa"><h3>${t("Today's question")}</h3><div class="qq">${esc(q)}</div>${body}</div>`;
 }
 function compose(){
  return `<div class="top"><div class="ttl">${t('Compose a hug')}</div><button class="pill" id="preview">${t('Preview')}</button></div>
@@ -413,9 +516,10 @@ function render(){
 function bind(){
  const on=(id,f)=>{const e=$(id);e&&e.addEventListener('click',f)};
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
- on('create',createSpace);on('join',joinSpace);
+ on('create',createSpace);on('join',joinSpace);on('loginBtn',logIn);on('makeLogin',()=>makeLogin(true));
+ on('copyLogin',async()=>{try{await navigator.clipboard.writeText(fmtLogin(L.login));toast(t('Login code copied'))}catch(e){toast(fmtLogin(L.login))}});
  on('copyCode',async()=>{try{await navigator.clipboard.writeText(code);toast(t('Code copied'))}catch(e){toast(t('Your code is {c}',{c:code}))}});
- on('leave',leave);on('lang',()=>setLang(LANG==='zh'?'en':'zh'));on('tipX',()=>{L.tipDone=1;saveL();render()});
+ on('leave',leave);on('lang',()=>setLang(LANG==='zh'?'en':'zh'));on('theme',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));app.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{clockEdit=b.dataset.clock;render()});on('clockCancel',()=>{clockEdit=null;render()});on('clockSave',saveCity);on('meetEdit',()=>{meetEdit=true;render()});on('meetSave',saveMeet);on('meetClear',()=>saveMeet(''));on('qaSend',sendAnswer);on('tipX',()=>{L.tipDone=1;saveL();render()});
  on('toHug',()=>{tab='hug';render()});on('toHug2',()=>{tab='hug';render()});
  on('quickHug',()=>{c.feels=['Cheer up','Safe'];tab='hug';render()});
  on('openPending',()=>{const h=[...hugs].sort((a,b)=>a.ts-b.ts).find(h=>h.from!==me&&!h.opened);h&&openHug(h)});
@@ -445,14 +549,16 @@ function attach(cd){
  unsubs.forEach(u=>u());unsubs=[];hugsFirst=true;hugs=[];msgs=[];
  code=cd;L.code=cd;saveL();
  let stT=setTimeout(()=>{stale=true;render()},10000);
- unsubs.push(db.doc('couples/'+cd).onSnapshot(s=>{
+ unsubs.push(db.doc(COL+'/'+cd).onSnapshot(s=>{
   if(!s.metadata.fromCache){clearTimeout(stT);stale=false}
   if(!s.exists){if(!s.metadata.fromCache){couple=null;L.code='';saveL();code=''}render();return}
   const was=(couple?.members||[]).length;couple=s.data();
+  if((couple.members||[]).includes(me)&&!(couple.tz||{})[me]&&!s.metadata.hasPendingWrites){const z=(me===joinerOf()&&couple.hint?.city)||MYTZ;if(z)db.doc(COL+'/'+cd).update({['tz.'+me]:z}).catch(()=>{})}
+  if((couple.members||[]).length===2&&(couple.members||[]).includes(me)){const u=firebase.auth().currentUser;if(u?.isAnonymous&&!loginErr)makeLogin(false);else if(u&&!u.isAnonymous&&u.displayName!==cd)u.updateProfile({displayName:cd}).catch(()=>{})}
   if(was===1&&(couple.members||[]).length===2){toast(t("{p} joined. You're connected!",{p:P()}));vib([80,60,160]);burst(60)}
   if(!overOpen())render();
  },e=>{clearTimeout(stT);if(e?.code==='permission-denied'){leave();toast(t("This phone isn't in that space any more"))}else fail(e,'load your space')}));
- unsubs.push(db.collection(`couples/${cd}/hugs`).orderBy('ts','desc').limit(200).onSnapshot(s=>{
+ unsubs.push(db.collection(`${COL}/${cd}/hugs`).orderBy('ts','desc').limit(200).onSnapshot(s=>{
   hugs=s.docs.map(d=>({...d.data(),id:d.id}));
   if(!hugsFirst&&!s.metadata.fromCache){for(const ch of s.docChanges()){const h={...ch.doc.data(),id:ch.doc.id};
    if(ch.type==='added'&&h.from!==me&&!h.opened){vib([60,40,60,40,200]);toast(t('{p} sent you a hug ♥',{p:P()}));burst(20)}
@@ -460,7 +566,15 @@ function attach(cd){
   if(!s.metadata.fromCache)hugsFirst=false;
   if(!overOpen())render();
  },e=>fail(e,'load hugs')));
- unsubs.push(db.collection(`couples/${cd}/msgs`).orderBy('ts','desc').limit(300).onSnapshot(s=>{
+ qaFirst=true;qa={};
+ unsubs.push(db.collection(`${COL}/${cd}/qa`).orderBy('day','desc').limit(7).onSnapshot(s=>{
+  for(const ch of s.docChanges()){const d=ch.doc.data(),o=(qa[ch.doc.id]||{}).answers||{};
+   if(!qaFirst&&other()&&d.answers?.[other()]&&!o[other()])toast(t("{p} answered today's question",{p:P()}));}
+  qa={};s.docs.forEach(d=>qa[d.id]=d.data());qaFirst=false;
+  if(!overOpen()&&!(document.activeElement&&document.activeElement.id==='qaIn'))render();
+ },e=>console.warn('qa',e)));
+ clearInterval(clockIv);clockIv=setInterval(()=>{const c=$('clocks');if(c&&couple&&tab==='home'&&!clockEdit){c.outerHTML=clocks();app.querySelectorAll('[data-clock]').forEach(b=>b.onclick=()=>{clockEdit=b.dataset.clock;render()})}},30000);
+ unsubs.push(db.collection(`${COL}/${cd}/msgs`).orderBy('ts','desc').limit(300).onSnapshot(s=>{
   const before=msgs.length;msgs=s.docs.map(d=>({...d.data(),id:d.id})).reverse();
   if(msgs.length>before&&before&&msgs[msgs.length-1].from!==me&&tab!=='chat'&&!overOpen())toast(`${P()}: ${String(msgs[msgs.length-1].text).slice(0,60)}`);
   if(overOpen())drawThread();else render();
@@ -471,8 +585,8 @@ const keepSetup=()=>{if(!$('fName'))return;L.name=$('fName').value.trim();L.pnam
 async function createSpace(){
  keepSetup();const name=L.name;if(!name){toast(t('Add your name first'));$('fName').focus();return}
  if(busy)return;busy=true;
- try{let cd=L.pending;for(let i=0;i<6;i++){const s=await db.doc('couples/'+cd).get();if(!s.exists)break;cd=newCode()}
-  await db.doc('couples/'+cd).set({members:[me],names:{[me]:name},hint:{partner:L.pname||'',city:L.city||''},moods:{},created:Date.now()});
+ try{let cd=L.pending;for(let i=0;i<6;i++){const s=await db.doc(COL+'/'+cd).get();if(!s.exists)break;cd=newCode()}
+  await db.doc(COL+'/'+cd).set({members:[me],names:{[me]:name},hint:{partner:L.pname||'',city:L.city||''},moods:{},created:Date.now()});
   L.pending='';saveL();
   attach(cd);
  }catch(e){fail(e,'create your space')}finally{busy=false}
@@ -481,25 +595,60 @@ async function joinSpace(){
  keepSetup();const name=L.name,cd=$('fCode').value.replace(/\D/g,'');
  if(!name){toast(t('Add your name first'));$('fName').focus();return}
  if(cd.length!==6){toast(t('The code has 6 digits'));$('fCode').focus();return}
- try{const s=await db.doc('couples/'+cd).get();
+ try{const s=await db.doc(COL+'/'+cd).get();
   if(!s.exists){toast(t("That code isn't open yet. Ask your partner to tap Connect first, then try again."));return}
   const d=s.data(),m=d.members||[];
   if(!m.includes(me)){if(m.length>=2){toast(t('That space already has two people'));return}
-   await db.doc('couples/'+cd).update({members:[...m,me],['names.'+me]:name})}
+   await db.doc(COL+'/'+cd).update({members:[...m,me],['names.'+me]:name})}
   attach(cd);burst(60);
  }catch(e){if(e?.code==='permission-denied')toast(t('That space already has two people'));else fail(e,'join')}
 }
+async function makeLogin(loud){
+ const u=firebase.auth().currentUser;if(!u||!u.isAnonymous||makeLogin.busy)return;makeLogin.busy=1;
+ try{for(let i=0;i<4;i++){const k=newLogin();
+   try{await u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(loginMail(k),k));L.login=k;saveL();loginErr='';break}
+   catch(e){if((e?.code==='auth/email-already-in-use'||e?.code==='auth/credential-already-in-use')&&i<3)continue;throw e}}
+  if(code)await u.updateProfile({displayName:code}).catch(()=>{});
+  if(loud)toast(t('Saved. Your login code is ready.'));
+ }catch(e){console.warn('login',e);loginErr=e?.code==='auth/operation-not-allowed'?t('Login codes aren\'t switched on yet. Ask whoever runs HUGMATE to turn on Email/Password sign-in in Firebase.'):e?.code==='auth/network-request-failed'?t("You're offline. Try again in a moment."):t("Couldn't {w}. Try again.",{w:t('make your login code')});if(loud)toast(loginErr)}
+ finally{makeLogin.busy=0;render()}
+}
+async function logIn(){
+ const k=cleanLogin($('fLogin')?.value);if(k.length!==12){toast(t('The login code has 12 letters and numbers'));$('fLogin')?.focus();return}
+ if(busy)return;busy=true;
+ try{const r=await firebase.auth().signInWithEmailAndPassword(loginMail(k),k);
+  unsubs.forEach(u=>u());unsubs=[];couple=null;hugs=[];msgs=[];hugsFirst=true;qaFirst=true;qa={};
+  me=r.user.uid;L.login=k;L.pending='';saveL();
+  const cd=r.user.displayName||'';
+  if(/^[0-9]{6}$/.test(cd)){attach(cd);toast(t('Welcome back!'))}else{code='';L.code='';saveL();render();toast(t("Logged in, but you're not in a space yet. Connect or join one."))}
+ }catch(e){console.warn(e);toast(['auth/wrong-password','auth/user-not-found','auth/invalid-credential','auth/invalid-login-credentials','auth/invalid-email'].includes(e?.code)?t("That login code doesn't match. Check it and try again."):e?.code==='auth/too-many-requests'?t('Too many tries. Wait a few minutes.'):e?.code==='auth/operation-not-allowed'?t('Login codes aren\'t switched on yet. Ask whoever runs HUGMATE to turn on Email/Password sign-in in Firebase.'):t("Couldn't {w}. Try again.",{w:t('log in')}))}
+ finally{busy=false}
+}
 function leave(){unsubs.forEach(u=>u());unsubs=[];couple=null;code='';L.code='';saveL();hugs=[];msgs=[];tab='home';render()}
-async function setMood(k){try{await db.doc('couples/'+code).update({['moods.'+me]:{mood:k,ts:Date.now()}});toast(t("{p} can see you're {m}",{p:P(),m:moodName(k).toLowerCase()}))}catch(e){fail(e,'save your mood')}}
+async function saveCity(){
+ const id=clockEdit,v=$('clockSel')?.value||'';if(!id||!v)return;
+ try{await db.doc(COL+'/'+code).update({['tz.'+id]:v});clockEdit=null;render()}catch(e){fail(e,'save the city')}
+}
+async function saveMeet(v){
+ const d=v===''?'':($('meetD')?.value||'');
+ if(v!==''&&!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast(t('Pick a date first'));return}
+ try{await db.doc(COL+'/'+code).update({meet:d});meetEdit=false;render()}catch(e){fail(e,'save the date')}
+}
+async function sendAnswer(){
+ const v=($('qaIn')?.value||'').trim();if(!v){$('qaIn')?.focus();return}
+ const k=qDay();
+ try{await db.doc(`${COL}/${code}/qa/${k}`).set({day:k,answers:{[me]:{text:v.slice(0,300),ts:Date.now()}}},{merge:true});vib(40)}catch(e){fail(e,'save your answer')}
+}
+async function setMood(k){try{await db.doc(COL+'/'+code).update({['moods.'+me]:{mood:k,ts:Date.now()}});toast(t("{p} can see you're {m}",{p:P(),m:moodName(k).toLowerCase()}))}catch(e){fail(e,'save your mood')}}
 async function sendHug(h){
  if(busy||readOnly)return false;busy=true;
- try{await db.collection(`couples/${code}/hugs`).add({from:me,style:h.style,str:h.str,dur:h.dur,feels:h.feels.slice(0,4),note:String(h.note||'').slice(0,300),ts:Date.now(),opened:false});
+ try{await db.collection(`${COL}/${code}/hugs`).add({from:me,style:h.style,str:h.str,dur:h.dur,feels:h.feels.slice(0,4),note:String(h.note||'').slice(0,300),ts:Date.now(),opened:false});
   vib([80,60,160]);burst(18+h.str*6);toast(t('{s} sent to {p}',{s:styleOf(h.style)[1],p:P()}));tab='chat';render();return true}
  catch(e){fail(e,'send the hug');return false}finally{busy=false}
 }
 async function sendMsg(text,hugId){
  const d={from:me,text:text.slice(0,500),ts:Date.now()};if(hugId)d.hugId=hugId;
- try{await db.collection(`couples/${code}/msgs`).add(d)}catch(e){fail(e,'send the message')}
+ try{await db.collection(`${COL}/${code}/msgs`).add(d)}catch(e){fail(e,'send the message')}
 }
 
 /* ---------- open a hug ---------- */
@@ -509,10 +658,10 @@ function showOver(){$('over').classList.add('show');reveal()}
 function reveal(){
  const h=curHug,o=$('over'),s=styleOf(h.style),mine=h.from===me,tight=Math.max(1,Math.min(5,+h.str||3));
  o.classList.add('opened');
- if(!mine&&!h.opened&&h.id){db.doc(`couples/${code}/hugs/${h.id}`).update({opened:true,openedAt:Date.now()}).catch(e=>fail(e,'mark it opened'))}
+ if(!mine&&!h.opened&&h.id){db.doc(`${COL}/${code}/hugs/${h.id}`).update({opened:true,openedAt:Date.now()}).catch(e=>fail(e,'mark it opened'))}
  $('reveal').innerHTML=`<div class="hugcard">
   <svg class="embrace" viewBox="0 0 120 120" aria-hidden="true" style="--sq:${(1-tight*.03).toFixed(2)};--br:${h.style==='gentle'?'4.5s':h.style==='heart'?'0.9s':'2.6s'}"><g class="arm"><path d="M60 100 C40 88 24 74 24 56 C24 42 34 34 45 34 C53 34 57 39 60 46" fill="none" style="stroke:var(--pink)" stroke-width="10" stroke-linecap="round"/><path d="M60 100 C80 88 96 74 96 56 C96 42 86 34 75 34 C67 34 62 39 57 49" fill="none" style="stroke:#B8BEDA" stroke-width="10" stroke-linecap="round"/></g></svg>
-  <div class="mute" style="color:#5B6678">${h._pv?t('Preview · how {p} will see it',{p:P()}):mine?t('You sent'):t('{p} sent you',{p:nameOf(h.from)})}</div>
+  <div class="mute" style="color:var(--mute)">${h._pv?t('Preview · how {p} will see it',{p:P()}):mine?t('You sent'):t('{p} sent you',{p:nameOf(h.from)})}</div>
   <div class="kind">${s[1]}</div>
   <div class="meta">${t('{n} seconds · {d}',{n:+h.dur||0,d:s[2].toLowerCase()})}</div>
   <div class="str">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" style="opacity:${i<tight?1:.25}">${HEART}</svg>`).join('')}</div>
