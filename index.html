@@ -7,8 +7,8 @@
 <meta name="description" content="Send a hug to your special person.">
 <meta name="theme-color" content="#5B76A0">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="HUGMATE">
@@ -86,7 +86,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hugzone{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px;background:linear-gradient(180deg,var(--soft2),var(--card))}
 .hugbtn{width:156px;height:156px;border-radius:78px;position:relative;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 .hugbtn svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
-.hugbtn .core{width:122px;height:122px;border-radius:61px;background:var(--blue);display:grid;place-items:center;transition:transform .2s;box-shadow:0 10px 30px rgba(37,99,235,.45)}
+.hugbtn .core{width:122px;height:122px;border-radius:61px;background:#D9E0EB;border:1.5px solid #6B7A93;display:grid;place-items:center;transition:transform .2s;box-shadow:0 10px 30px rgba(37,99,235,.45)}
 .hugbtn.hold .core{animation:hbeat .9s ease-in-out infinite;box-shadow:0 0 0 10px color-mix(in srgb,var(--pink) 35%,transparent),0 10px 30px rgba(37,99,235,.35)}
 @keyframes hbeat{0%,100%{transform:scale(.9)}15%{transform:scale(.82)}30%{transform:scale(.9)}45%{transform:scale(.85)}}
 .hugbtn .ripple{position:absolute;inset:17px;border-radius:50%;border:3px solid var(--pink);opacity:0;pointer-events:none;animation:rip 1s ease-out forwards}
@@ -296,8 +296,8 @@ const MOODS=[['Calm','calm'],['Happy','happy'],['Missing you','miss'],['Tired','
 const LOW=['tired','anx','sad'];
 const HEART='<path d="M12 21s-8-5-8-11.5A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8 2.9C20 16 12 21 12 21z"/>';
 const ICON={home:'<path d="M3 11l9-7 9 7v9H3z"/>',hug:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',send:'<path d="M4 12l16-8-6 16-2-7z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
-const LOGO='<svg width="58" height="58" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 82 C30 68 15 54 15 38 C15 26 24 18 34 18 C42 18 47 23 50 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M50 82 C70 68 85 54 85 38 C85 26 76 18 66 18 C58 18 52 23 45 33" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="9" stroke-linecap="round"/></svg>';
-const LOGOBG='<svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#5B76A0"/><path d="M50 82 C30 68 15 54 15 38 C15 26 24 18 34 18 C42 18 47 23 50 30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M50 82 C70 68 85 54 85 38 C85 26 76 18 66 18 C58 18 52 23 45 33" fill="none" stroke="#BFD4FB" stroke-width="9" stroke-linecap="round"/></svg>';
+const LOGO='<svg width="84" height="84" viewBox="10 10 80 80" aria-hidden="true"><rect x="19" y="18" width="15" height="64" rx="7.5" fill="#E0BEBE" stroke="#6B7A93" stroke-width="1.2"/><rect x="66" y="18" width="15" height="64" rx="7.5" fill="#B0C6AC" stroke="#6B7A93" stroke-width="1.2"/><path d="M28 46 C40 64 58 64 72 54" fill="none" stroke="#6B7A93" stroke-width="11.4" stroke-linecap="round"/><path d="M28 46 C40 64 58 64 72 54" fill="none" stroke="#F4E1E1" stroke-width="9" stroke-linecap="round"/><path d="M72 46 C64.89 56.66 55.68 61.01 46.45 60.7 C40.09 60.49 33.71 58.08 28 54" fill="none" stroke="#6B7A93" stroke-width="11.4" stroke-linecap="round"/><path d="M72 46 C64.89 56.66 55.68 61.01 46.45 60.7 C40.09 60.49 33.71 58.08 28 54" fill="none" stroke="#DAEDD6" stroke-width="9" stroke-linecap="round"/></svg>';
+const LOGOBG='<svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#D9E0EB"/><rect x="19" y="18" width="15" height="64" rx="7.5" fill="#E0BEBE" stroke="#6B7A93" stroke-width="1.2"/><rect x="66" y="18" width="15" height="64" rx="7.5" fill="#B0C6AC" stroke="#6B7A93" stroke-width="1.2"/><path d="M28 46 C40 64 58 64 72 54" fill="none" stroke="#6B7A93" stroke-width="11.4" stroke-linecap="round"/><path d="M28 46 C40 64 58 64 72 54" fill="none" stroke="#F4E1E1" stroke-width="9" stroke-linecap="round"/><path d="M72 46 C64.89 56.66 55.68 61.01 46.45 60.7 C40.09 60.49 33.71 58.08 28 54" fill="none" stroke="#6B7A93" stroke-width="11.4" stroke-linecap="round"/><path d="M72 46 C64.89 56.66 55.68 61.01 46.45 60.7 C40.09 60.49 33.71 58.08 28 54" fill="none" stroke="#DAEDD6" stroke-width="9" stroke-linecap="round"/></svg>';
 const LKEY='hugmate-beta-v1';const COL='betaCouples';
 const ZH=window.HUGMATE_ZH||{},EN=window.HUGMATE_EN||{};
 const $=id=>document.getElementById(id);

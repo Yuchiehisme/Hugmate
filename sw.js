@@ -1,6 +1,6 @@
 // HUGMATE service worker: lets the app open fast and install to the home screen.
 // Pages load fresh from the internet when possible, and from this cache when offline.
-const CACHE = 'hugmate-v1';
+const CACHE = 'hugmate-v2';
 const FILES = ['./', 'index.html', 'firebase-config.js', 'manifest.webmanifest',
   'firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js',
   'icon-192.png', 'icon-512.png'];
