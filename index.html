@@ -87,7 +87,14 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hugbtn{width:156px;height:156px;border-radius:78px;position:relative;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
 .hugbtn svg.ring{position:absolute;inset:0;transform:rotate(-90deg)}
 .hugbtn .core{width:122px;height:122px;border-radius:61px;background:var(--blue);display:grid;place-items:center;transition:transform .2s;box-shadow:0 10px 30px rgba(37,99,235,.45)}
-.hugbtn.hold .core{transform:scale(.9)}
+.hugbtn.hold .core{animation:hbeat .9s ease-in-out infinite;box-shadow:0 0 0 10px color-mix(in srgb,var(--pink) 35%,transparent),0 10px 30px rgba(37,99,235,.35)}
+@keyframes hbeat{0%,100%{transform:scale(.9)}15%{transform:scale(.82)}30%{transform:scale(.9)}45%{transform:scale(.85)}}
+.hugbtn .ripple{position:absolute;inset:17px;border-radius:50%;border:3px solid var(--pink);opacity:0;pointer-events:none;animation:rip 1s ease-out forwards}
+@keyframes rip{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+.hugbtn .fh{position:absolute;left:50%;top:40%;width:18px;height:18px;margin-left:-9px;fill:var(--pink);pointer-events:none;animation:fh 1.4s ease-out forwards}
+@keyframes fh{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-110px) scale(1.1);opacity:0}}
+.hugbtn.sent .core{animation:sentp .5s ease-out}
+@keyframes sentp{0%{transform:scale(.9)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
 .hugtxt{font-weight:700;font-size:17px}
 .alert{background:var(--pinkl);color:#7A1730;border-radius:18px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
 .alert .btn{height:38px;padding:0 14px;font-size:13px;background:var(--pinkd);flex:none}
@@ -300,7 +307,9 @@ const ic=(n,s='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${s}>$
 const styleOf=k=>{const s=STYLES.find(s=>s[0]===k)||STYLES[0];return [s[0],t(s[1]),t(s[2])]};
 const moodName=k=>t((MOODS.find(m=>m[1]===k)||['No check-in'])[0]);
 const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+/* touch feedback: Android vibrates; iPhone (iOS 18+) gets a tap from a hidden system switch */
+let hapEl=null;const hap=()=>{try{if(!hapEl){hapEl=document.createElement('label');hapEl.setAttribute('aria-hidden','true');hapEl.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';hapEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hapEl)}hapEl.click()}catch(e){}};
+const vib=p=>{try{if(navigator.vibrate&&/android/i.test(navigator.userAgent))navigator.vibrate(p);else hap()}catch(e){}};
 let toastT;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),Math.max(3000,t.length*70))};
 let L={};try{L=JSON.parse(localStorage.getItem(LKEY)||'{}')}catch(e){}
 let LANG=L.lang||(/^zh/i.test(navigator.language||'')?'zh':'en');document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
@@ -527,9 +536,11 @@ function bind(){
  const hb=$('hugBtn');
  if(hb&&!readOnly){let t0=0,raf=0,iv=0;const ring=$('ringP'),txt=$('hugTxt');
   const tick=()=>{const s=(Date.now()-t0)/1000;ring.style.strokeDashoffset=453-453*Math.min(s/15,1);txt.textContent=(LANG==='zh'?'按住中… ':'Holding… ')+t('{n} sec',{n:s.toFixed(1)});raf=requestAnimationFrame(tick)};
-  const down=e=>{e.preventDefault();hb.setPointerCapture?.(e.pointerId);t0=Date.now();hb.classList.add('hold');vib(40);iv=setInterval(()=>vib(30),900);tick()};
+  const fx=()=>{const r=document.createElement('span');r.className='ripple';hb.appendChild(r);setTimeout(()=>r.remove(),1000);
+   const h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.setAttribute('viewBox','0 0 24 24');h.setAttribute('class','fh');h.innerHTML=HEART;h.style.setProperty('--x',(Math.random()*90-45)+'px');hb.appendChild(h);setTimeout(()=>h.remove(),1400)};
+  const down=e=>{e.preventDefault();hb.setPointerCapture?.(e.pointerId);hb.classList.remove('sent');t0=Date.now();hb.classList.add('hold');vib(40);fx();iv=setInterval(()=>{vib(30);fx()},900);tick()};
   const up=()=>{if(!t0)return;cancelAnimationFrame(raf);clearInterval(iv);hb.classList.remove('hold');const s=(Date.now()-t0)/1000;t0=0;ring.style.strokeDashoffset=453;
-   if(s<0.8){txt.textContent=LANG==='zh'?'再按久一點':'Hold a little longer';return}sendHug({style:'bear',str:3,dur:Math.min(30,Math.round(s)),feels:['Missing you'],note:''})};
+   if(s<0.8){vib(20);txt.textContent=LANG==='zh'?'再按久一點':'Hold a little longer';return}vib([60,40,120]);hb.classList.add('sent');for(let i=0;i<4;i++)setTimeout(fx,i*80);sendHug({style:'bear',str:3,dur:Math.min(30,Math.round(s)),feels:['Missing you'],note:''})};
   hb.addEventListener('pointerdown',down);hb.addEventListener('pointerup',up);hb.addEventListener('pointercancel',up);
   hb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();sendHug({...c,note:''})}});
  }
