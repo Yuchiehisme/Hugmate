@@ -177,6 +177,8 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ans b{display:block;font-size:12px;color:var(--mute)}
 .code{font-size:30px;font-weight:800;letter-spacing:6px;text-align:center;background:var(--soft);color:var(--blue);border-radius:16px;padding:12px}
 .hero{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:24px 0 6px}
+.phone{isolation:isolate}.snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.snow i{position:absolute;top:-12px;border-radius:50%;background:light-dark(#BFCBDF,#E8EEF8);opacity:.8;animation:snowfall linear infinite}@keyframes snowfall{to{transform:translate(var(--dx,0px),920px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .side ol{margin:0 0 12px;padding-left:20px;color:inherit}.side li{margin-bottom:6px}
@@ -268,6 +270,7 @@ nav button[aria-current=page]{color:#B9ADA0}
   <small>Keep the page open to see hugs arrive. Vibration works on Android phones; iPhones show the hearts without vibrating.</small>
 </div>
 <div class="phone" id="phone">
+  <div class="snow" id="snow" aria-hidden="true"></div>
   <div id="app" style="flex:1;display:flex;flex-direction:column;min-height:0"><div class="center"><div class="spin"></div><p class="mute" style="text-align:center">Connecting…</p></div></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="envT">
@@ -724,5 +727,6 @@ function burst(n){
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script>{const s=document.getElementById('snow');if(s)for(let k=0;k<36;k++){const i=document.createElement('i'),z=3+Math.random()*4;i.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(9+Math.random()*10)+'s;animation-delay:-'+(Math.random()*18)+'s;--dx:'+(Math.random()*60-30)+'px';s.appendChild(i)}}</script>
 </body>
 </html>
